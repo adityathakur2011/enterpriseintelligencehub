@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EI-I02 — Video Library | Enterprise Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'charcoal': '#202B38',
+        'off-white': '#F7F8FA',
+        'pure-white': '#FFFFFF',
+        'slate-grey': '#687586',
+        'light-grey': '#E7EBF0',
+        'accent-teal': '#16A6A1',
+        'accent-teal-dark': '#006A66',
+        'accent-teal-tint': '#F2FFFD',
+        'secondary-blue': '#3977B8',
+        'secondary-blue-tint': '#EAF1FF',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#006A66',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#1A61A0',
+        'on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F7F8FA',
+        'light-surface-container': '#E7EBF0',
+        'light-on-surface': '#14243A',
+        'light-on-surface-secondary': '#202B38',
+        'light-on-surface-muted': '#535F70',
+        'light-outline': '#687586',
+        'light-outline-variant': '#E7EBF0',
+        'dark-surface': '#14243A',
+        'dark-surface-elevated': '#202B38',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#BAC8DB',
+        'dark-outline': '#38475F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-reveal': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- EI-X01: Sticky Executive Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark -> Homepage -->
+        <a href="/" data-route="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+          <span class="font-headline text-headline-sm text-primary tracking-tight">Enterprise Intelligence Hub</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-route="/" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+
+          <a href="/understand-ei" data-route="/understand-ei" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Understand EI</span>
+          </a>
+
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">The Science Behind EI</span>
+          </a>
+
+          <div class="relative group" data-nav-dropdown>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="inline-flex items-center gap-1 py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span data-design-text-token="label-md">Engineer EI</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full w-64 bg-light-surface border border-light-outline-variant rounded-md p-gutter-sm z-50">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Structured Context Engineering</a>
+            </div>
+          </div>
+
+          <a href="/people-transformation" data-route="/people-transformation" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">People Transformation</span>
+          </a>
+
+          <div class="relative group" data-nav-dropdown>
+            <a href="/insights" data-route="/insights" aria-current="page" class="inline-flex items-center gap-1 py-2 font-label text-label-md font-semibold text-primary border-b-2 border-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span data-design-text-token="label-md">Insights</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full w-56 bg-light-surface border border-light-outline-variant rounded-md p-gutter-sm z-50">
+              <a href="/insights" data-route="/insights" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Editorial Hub</a>
+              <a href="/insights/videos" data-route="/insights/videos" aria-current="page" class="block px-3 py-2 rounded-sm font-body text-body-sm font-semibold text-secondary bg-accent-teal-tint">Videos</a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Header Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-component-id="button-header" data-component-type="button" data-component-variant="compact" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a Conversation</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- EI-X10: Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="/" data-route="/" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Home</a>
+          <a href="/understand-ei" data-route="/understand-ei" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Understand EI</a>
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">The Science Behind EI</a>
+          <details class="group">
+            <summary class="flex items-center justify-between px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle cursor-pointer list-none">
+              <span>Engineer EI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-4 flex flex-col gap-1 py-1">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Structured Context Engineering</a>
+            </div>
+          </details>
+          <a href="/people-transformation" data-route="/people-transformation" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">People Transformation</a>
+          <details class="group" open>
+            <summary class="flex items-center justify-between px-3 py-2 rounded font-label text-label-lg font-semibold text-primary bg-light-surface-subtle cursor-pointer list-none">
+              <span>Insights</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-4 flex flex-col gap-1 py-1">
+              <a href="/insights" data-route="/insights" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Editorial Hub</a>
+              <a href="/insights/videos" data-route="/insights/videos" aria-current="page" class="px-3 py-1.5 rounded font-body text-body-sm font-semibold bg-accent-teal-tint text-secondary">Videos</a>
+            </div>
+          </details>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Start a Conversation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 1: HERO -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-muted">
+            <a href="/" data-route="/" class="hover:text-secondary">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/insights" data-route="/insights" class="hover:text-secondary">Insights</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary">Videos</span>
+          </nav>
+
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-surface-subtle border border-light-outline-variant font-mono text-mono-xs text-light-on-surface-muted uppercase">
+                VIDEO LIBRARY · EI-I02
+              </span>
+              <span class="font-mono text-mono-xs text-secondary uppercase">Illustrative Catalogue · Read-Only API Contract</span>
+            </div>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-primary text-balance">
+              Engineering &amp; Executive Video Briefings.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              Concise executive briefings and technical walkthroughs exploring Enterprise Intelligence, structured context engineering, systems thinking and dependable AI adoption.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: FEATURED VIDEO -->
+      <section class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary uppercase">01 · FEATURED VIDEO</span>
+            <span class="font-mono text-mono-xs text-light-on-surface-muted uppercase">Published Briefings</span>
+          </div>
+
+          <div id="featured-video-container">
+            <!-- Rendered by JS from isolated mock API -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FILTER & VIDEO CATALOGUE -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">02 · LATEST VIDEOS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+                Explore by editorial pillar or topic.
+              </h2>
+            </div>
+
+            <!-- Search Input -->
+            <div class="w-full lg:w-80">
+              <label for="video-search" class="sr-only">Search videos by title, description or tags</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-light-on-surface-muted text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="video-search" type="search" placeholder="Search title, topic or tag..." class="w-full rounded border border-light-outline bg-light-surface pl-10 pr-3.5 py-2.5 font-body text-body-sm text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div id="category-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter videos by category">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- UI State Controls for QA / Verification -->
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Preview catalogue states">
+              <span class="font-mono text-mono-xs text-light-on-surface-muted uppercase mr-1">State:</span>
+              <button type="button" data-state-trigger="ready" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-mono text-mono-xs text-primary bg-light-surface-subtle hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">Live</button>
+              <button type="button" data-state-trigger="loading" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-mono text-mono-xs text-light-on-surface-muted bg-light-surface hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">Loading</button>
+              <button type="button" data-state-trigger="error" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-mono text-mono-xs text-light-on-surface-muted bg-light-surface hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">Error</button>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="videos-loading" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg" aria-live="polite" aria-busy="true">
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="aspect-video rounded bg-light-surface-container"></div>
+              <div class="h-4 w-1/3 rounded bg-light-surface-container"></div>
+              <div class="h-6 w-3/4 rounded bg-light-surface-container"></div>
+              <div class="h-12 w-full rounded bg-light-surface-container"></div>
+            </div>
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="aspect-video rounded bg-light-surface-container"></div>
+              <div class="h-4 w-1/3 rounded bg-light-surface-container"></div>
+              <div class="h-6 w-3/4 rounded bg-light-surface-container"></div>
+              <div class="h-12 w-full rounded bg-light-surface-container"></div>
+            </div>
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="aspect-video rounded bg-light-surface-container"></div>
+              <div class="h-4 w-1/3 rounded bg-light-surface-container"></div>
+              <div class="h-6 w-3/4 rounded bg-light-surface-container"></div>
+              <div class="h-12 w-full rounded bg-light-surface-container"></div>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div id="videos-error" class="hidden bg-light-surface-subtle border border-light-outline rounded-md p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md" role="alert">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-xs text-tertiary uppercase">CATALOGUE UNAVAILABLE</span>
+              <h3 class="font-headline text-headline-sm text-primary">Unable to load video metadata.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-secondary">
+                The read-only video API did not respond as expected. Retry loading the catalogue or return to the Editorial Hub.
+              </p>
+            </div>
+            <button id="retry-videos-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span>Retry</span>
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="videos-empty" class="hidden bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col items-start gap-gutter-md">
+            <span class="font-mono text-mono-xs text-secondary uppercase">NO MATCHING VIDEOS</span>
+            <h3 class="font-headline text-headline-sm text-primary">No videos match the current filter or search query.</h3>
+            <p class="font-body text-body-sm text-light-on-surface-secondary">
+              Clear the search term or reset the category filter to view all published briefings.
+            </p>
+            <button id="reset-filters-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-light-outline bg-light-surface text-primary font-label text-label-md hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span>Reset filters</span>
+            </button>
+          </div>
+
+          <!-- Video Grid -->
+          <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <!-- Rendered by JS from isolated mock API -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CLOSING NAVIGATION -->
+      <section class="bg-dark-surface text-dark-on-surface py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-accent-teal uppercase">ENTERPRISE INTELLIGENCE HUB</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              Explore the Thinking Behind Enterprise Intelligence.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+              Return to the Insights editorial hub or start an exploratory conversation about applying Enterprise Intelligence in your organisation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <a href="/insights" data-route="/insights" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-dark-outline bg-dark-surface-elevated text-dark-on-surface font-label text-label-lg hover:border-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+              <span>Editorial Hub</span>
+            </a>
+            <a href="/start-a-conversation" data-route="/start-a-conversation" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent-teal-dark text-on-secondary font-label text-label-lg hover:bg-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+              <span>Start a Conversation</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- EI-X02: Standard Global Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-2xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <a href="/" data-route="/" class="font-headline text-headline-sm text-primary hover:text-secondary">Enterprise Intelligence Hub</a>
+          <p class="font-body text-body-sm text-light-on-surface-muted">EI First. AI Next. Enterprise Intelligence is the Foundation. AI is the Catalyst.</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-muted pt-gutter-sm">© Enterprise Intelligence Hub. All rights reserved.</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Navigation</span>
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-surface-secondary">
+            <a href="/understand-ei" data-route="/understand-ei" class="hover:text-secondary py-1">Understand EI</a>
+            <a href="/science-behind-ei" data-route="/science-behind-ei" class="hover:text-secondary py-1">The Science Behind EI</a>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="hover:text-secondary py-1">Engineer EI</a>
+            <a href="/people-transformation" data-route="/people-transformation" class="hover:text-secondary py-1">People Transformation</a>
+            <a href="/insights" data-route="/insights" class="hover:text-secondary py-1">Insights</a>
+            <a href="/insights/videos" data-route="/insights/videos" aria-current="page" class="text-primary font-semibold py-1">Videos</a>
+            <a href="/start-a-conversation" data-route="/start-a-conversation" class="hover:text-secondary py-1">Start a Conversation</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Executive Enquiries</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted">Discuss how Enterprise Intelligence applies to your organisation.</p>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary py-1">
+            <span>Start a Conversation</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Isolated Mock Data Source (Replaceable by Read-Only Neo4j-backed JSON API) -->
+  <script id="eih-video-api">
+    window.EIH_VIDEO_CATEGORIES = [
+      'Enterprise Intelligence',
+      'The Science Behind EI',
+      'Enterprise Intelligence Engineering',
+      'Structured Context Engineering',
+      'People Transformation',
+      'AI & Agentic Systems'
+    ];
+
+    window.EIH_MOCK_VIDEOS = [
+      {
+        videoId: 'vid-001',
+        slug: 'the-enterprise-intelligence-gap',
+        title: 'Closing the Enterprise Intelligence Gap',
+        description: 'Why acquiring Artificial Intelligence outpaces organisational readiness when domain rules, semantics and operational experience remain fragmented.',
+        category: 'Enterprise Intelligence',
+        tags: ['Enterprise Intelligence', 'AI Readiness', 'Knowledge Foundation'],
+        duration: '08:40',
+        publishedAt: '2026-11-18',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/the-enterprise-intelligence-gap.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/the-enterprise-intelligence-gap.mp4',
+        relatedPages: [
+          { label: 'Understand EI', route: '/understand-ei' },
+          { label: 'Start a Conversation', route: '/start-a-conversation' }
+        ],
+        featured: true
+      },
+      {
+        videoId: 'vid-002',
+        slug: 'limits-of-human-working-memory',
+        title: 'Working Memory Limits in Complex Systems',
+        description: 'How cognitive constraints make it difficult for individuals to hold interconnected business rules and cross-system dependencies in mind at once.',
+        category: 'The Science Behind EI',
+        tags: ['Cognition', 'Complexity', 'Working Memory'],
+        duration: '07:15',
+        publishedAt: '2026-11-12',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/limits-of-human-working-memory.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/limits-of-human-working-memory.mp4',
+        relatedPages: [
+          { label: 'The Science Behind EI', route: '/science-behind-ei' },
+          { label: 'Understand EI', route: '/understand-ei' }
+        ],
+        featured: false
+      },
+      {
+        videoId: 'vid-003',
+        slug: 'engineering-organisational-knowledge',
+        title: 'Discovering and Governing Organisational Knowledge',
+        description: 'An engineering walkthrough of how EIH discovers, validates, structures and governs tacit and explicit knowledge as an enterprise asset.',
+        category: 'Enterprise Intelligence Engineering',
+        tags: ['Discovery', 'Governance', 'EI Engineering'],
+        duration: '11:20',
+        publishedAt: '2026-11-04',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/engineering-organisational-knowledge.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/engineering-organisational-knowledge.mp4',
+        relatedPages: [
+          { label: 'Enterprise Intelligence Engineering', route: '/engineer-ei' },
+          { label: 'Structured Context Engineering', route: '/structured-context-engineering' }
+        ],
+        featured: false
+      },
+      {
+        videoId: 'vid-004',
+        slug: 'why-ai-needs-structured-context',
+        title: 'Beyond Retrieval: Why AI Needs Structured Context',
+        description: 'Why entities, relationships, constraints, states and transitions are essential for dependable enterprise reasoning alongside document retrieval.',
+        category: 'Structured Context Engineering',
+        tags: ['Structured Context', 'Domain Models', 'Semantics'],
+        duration: '09:50',
+        publishedAt: '2026-10-27',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/why-ai-needs-structured-context.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/why-ai-needs-structured-context.mp4',
+        relatedPages: [
+          { label: 'Structured Context Engineering', route: '/structured-context-engineering' },
+          { label: 'The Science Behind EI', route: '/science-behind-ei' }
+        ],
+        featured: false
+      },
+      {
+        videoId: 'vid-005',
+        slug: 'systems-engineering-for-the-ai-era',
+        title: 'Systems Engineering for the AI Era',
+        description: 'Why AI changes how work is executed without removing the need for people to understand, model and engineer the underlying systems.',
+        category: 'People Transformation',
+        tags: ['Systems Thinking', 'Capability', 'Engineering'],
+        duration: '08:05',
+        publishedAt: '2026-10-19',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/systems-engineering-for-the-ai-era.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/systems-engineering-for-the-ai-era.mp4',
+        relatedPages: [
+          { label: 'People Transformation', route: '/people-transformation' },
+          { label: 'Start a Conversation', route: '/start-a-conversation' }
+        ],
+        featured: false
+      },
+      {
+        videoId: 'vid-006',
+        slug: 'grounding-agentic-workflows',
+        title: 'Grounding Agentic Workflows in Enterprise Context',
+        description: 'How external foundation models, agentic orchestration and structured organisational context work together to support reliable outcomes.',
+        category: 'AI & Agentic Systems',
+        tags: ['Agentic Systems', 'AI Architecture', 'Orchestration'],
+        duration: '10:30',
+        publishedAt: '2026-10-10',
+        thumbnailUrl: 'https://cdn.enterpriseintelligencehub.example/thumbnails/grounding-agentic-workflows.jpg',
+        playbackUrl: 'https://cdn.enterpriseintelligencehub.example/videos/grounding-agentic-workflows.mp4',
+        relatedPages: [
+          { label: 'Enterprise Intelligence Engineering', route: '/engineer-ei' },
+          { label: 'Structured Context Engineering', route: '/structured-context-engineering' }
+        ],
+        featured: false
+      }
+    ];
+
+    window.EIHVideoClient = {
+      listPublishedVideos: function () {
+        return window.EIH_MOCK_VIDEOS.slice();
+      }
+    };
+  </script>
+
+  <!-- UI Rendering Layer -->
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          if (isHidden) {
+            nav.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var videos = window.EIHVideoClient ? window.EIHVideoClient.listPublishedVideos() : [];
+      var categories = window.EIH_VIDEO_CATEGORIES || [];
+      var activeCategory = 'All';
+      var searchQuery = '';
+      var uiState = 'ready';
+
+      var featuredContainer = document.getElementById('featured-video-container');
+      var filtersContainer = document.getElementById('category-filters');
+      var gridContainer = document.getElementById('videos-grid');
+      var loadingEl = document.getElementById('videos-loading');
+      var errorEl = document.getElementById('videos-error');
+      var emptyEl = document.getElementById('videos-empty');
+      var searchInput = document.getElementById('video-search');
+      var retryBtn = document.getElementById('retry-videos-btn');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var stateButtons = document.querySelectorAll('[data-state-trigger]');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderThumbnailVisual(video, isDark) {
+        var bgClass = isDark ? 'bg-dark-surface-elevated border-dark-outline' : 'bg-dark-surface border-dark-outline';
+        return (
+          '<div class="relative aspect-video w-full rounded border ' + bgClass + ' overflow-hidden flex flex-col justify-between p-gutter-md">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-mono text-mono-xs text-accent-teal uppercase">' + escapeHtml(video.category) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-sm bg-dark-surface text-dark-on-surface border border-dark-outline font-mono text-mono-xs">' + escapeHtml(video.duration) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-center">' +
+              '<span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent-teal-dark text-on-secondary border border-accent-teal">' +
+                '<span class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 border-t border-dark-outline pt-2">' +
+              '<span class="font-mono text-mono-xs text-dark-on-surface-muted uppercase">' + escapeHtml(video.videoId.toUpperCase()) + '</span>' +
+              '<span class="font-mono text-mono-xs text-dark-on-surface-muted">' + escapeHtml(video.publishedAt) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderFeatured() {
+        if (!featuredContainer) return;
+        var featured = videos.find(function (v) { return v.featured; }) || videos[0];
+        if (!featured) return;
+
+        var detailHref = '/insights/videos/watch?slug=' + encodeURIComponent(featured.slug);
+        featuredContainer.innerHTML =
+          '<article class="bg-dark-surface text-dark-on-surface border border-dark-outline rounded-lg p-gutter-lg md:p-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">' +
+            '<div class="lg:col-span-6">' +
+              '<a href="' + detailHref + '" data-route="' + detailHref + '" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal rounded">' +
+                renderThumbnailVisual(featured, true) +
+              '</a>' +
+            '</div>' +
+            '<div class="lg:col-span-6 flex flex-col gap-gutter-md">' +
+              '<div class="flex flex-wrap items-center gap-gutter-sm">' +
+                '<span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-accent-teal-dark text-on-secondary font-mono text-mono-xs uppercase">FEATURED BRIEFING</span>' +
+                '<span class="font-mono text-mono-xs text-dark-on-surface-muted uppercase">' + escapeHtml(featured.duration) + ' · ' + escapeHtml(featured.publishedAt) + '</span>' +
+              '</div>' +
+              '<h2 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">' + escapeHtml(featured.title) + '</h2>' +
+              '<p class="font-body text-body-md text-dark-on-surface-muted text-pretty">' + escapeHtml(featured.description) + '</p>' +
+              '<div class="flex flex-wrap items-center gap-gutter-xs">' +
+                featured.tags.map(function (t) {
+                  return '<span class="px-2 py-0.5 rounded-sm bg-dark-surface-elevated border border-dark-outline font-mono text-mono-xs text-dark-on-surface-muted">' + escapeHtml(t) + '</span>';
+                }).join('') +
+              '</div>' +
+              '<div class="pt-gutter-xs">' +
+                '<a href="' + detailHref + '" data-route="' + detailHref + '" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent-teal-dark text-on-secondary font-label text-label-lg hover:bg-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal transition-colors duration-state-change">' +
+                  '<span>Watch Briefing</span>' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+
+      function renderFilters() {
+        if (!filtersContainer) return;
+        var allCats = ['All'].concat(categories);
+        filtersContainer.innerHTML = allCats.map(function (cat) {
+          var isActive = activeCategory === cat;
+          var cls = isActive
+            ? 'px-3 py-1.5 rounded-sm border border-secondary bg-accent-teal-tint text-secondary font-label text-label-md font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal'
+            : 'px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface-secondary font-label text-label-md hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal';
+          return '<button type="button" data-category="' + escapeHtml(cat) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '" class="' + cls + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+
+        filtersContainer.querySelectorAll('button[data-category]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategory = btn.getAttribute('data-category');
+            uiState = 'ready';
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        loadingEl.classList.add('hidden');
+        errorEl.classList.add('hidden');
+        emptyEl.classList.add('hidden');
+        gridContainer.classList.add('hidden');
+
+        stateButtons.forEach(function (btn) {
+          var isCurrent = btn.getAttribute('data-state-trigger') === uiState;
+          btn.className = isCurrent
+            ? 'px-2.5 py-1 rounded-sm border border-secondary font-mono text-mono-xs text-secondary bg-accent-teal-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal'
+            : 'px-2.5 py-1 rounded-sm border border-light-outline-variant font-mono text-mono-xs text-light-on-surface-muted bg-light-surface hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal';
+        });
+
+        if (uiState === 'loading') {
+          loadingEl.classList.remove('hidden');
+          return;
+        }
+        if (uiState === 'error') {
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = videos.filter(function (v) {
+          var matchesCat = activeCategory === 'All' || v.category === activeCategory;
+          if (!matchesCat) return false;
+          if (!q) return true;
+          var haystack = (v.title + ' ' + v.description + ' ' + v.tags.join(' ') + ' ' + v.category).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (!filtered.length) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        gridContainer.classList.remove('hidden');
+        gridContainer.innerHTML = filtered.map(function (v) {
+          var detailHref = '/insights/videos/watch?slug=' + encodeURIComponent(v.slug);
+          return (
+            '<article class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">' +
+              '<div class="flex flex-col gap-gutter-md">' +
+                '<a href="' + detailHref + '" data-route="' + detailHref + '" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal rounded">' +
+                  renderThumbnailVisual(v, false) +
+                '</a>' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-mono text-mono-xs text-secondary uppercase">' + escapeHtml(v.category) + '</span>' +
+                  '<span class="font-mono text-mono-xs text-light-on-surface-muted">' + escapeHtml(v.duration) + '</span>' +
+                '</div>' +
+                '<h3 class="font-headline text-headline-sm text-primary">' +
+                  '<a href="' + detailHref + '" data-route="' + detailHref + '" class="hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">' + escapeHtml(v.title) + '</a>' +
+                '</h3>' +
+                '<p class="font-body text-body-sm text-light-on-surface-secondary text-pretty">' + escapeHtml(v.description) + '</p>' +
+              '</div>' +
+              '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-mono text-mono-xs text-light-on-surface-muted">' + escapeHtml(v.publishedAt) + '</span>' +
+                '<a href="' + detailHref + '" data-route="' + detailHref + '" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">' +
+                  '<span>Watch Video</span>' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value;
+          uiState = 'ready';
+          renderGrid();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeCategory = 'All';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          uiState = 'ready';
+          renderFilters();
+          renderGrid();
+        });
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          uiState = 'ready';
+          renderGrid();
+        });
+      }
+
+      stateButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          uiState = btn.getAttribute('data-state-trigger');
+          renderGrid();
+        });
+      });
+
+      renderFeatured();
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+
+
+</body></html>

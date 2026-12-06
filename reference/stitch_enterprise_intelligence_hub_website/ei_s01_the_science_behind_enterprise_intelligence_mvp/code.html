@@ -1,0 +1,1095 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EI-S01 — The Science Behind Enterprise Intelligence | Enterprise Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'charcoal': '#202B38',
+        'off-white': '#F7F8FA',
+        'pure-white': '#FFFFFF',
+        'slate-grey': '#687586',
+        'light-grey': '#E7EBF0',
+        'accent-teal': '#16A6A1',
+        'accent-teal-dark': '#006A66',
+        'accent-teal-tint': '#F2FFFD',
+        'secondary-blue': '#3977B8',
+        'secondary-blue-tint': '#EAF1FF',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#006A66',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#1A61A0',
+        'on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F7F8FA',
+        'light-surface-container': '#E7EBF0',
+        'light-on-surface': '#14243A',
+        'light-on-surface-secondary': '#202B38',
+        'light-on-surface-muted': '#535F70',
+        'light-outline': '#687586',
+        'light-outline-variant': '#E7EBF0',
+        'dark-surface': '#14243A',
+        'dark-surface-elevated': '#202B38',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#BAC8DB',
+        'dark-outline': '#38475F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-reveal': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- EI-X01: Sticky Executive Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark -> Homepage -->
+        <a href="/" data-route="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+          <span class="font-headline text-headline-sm text-primary tracking-tight">Enterprise Intelligence Hub</span>
+        </a>
+
+        <!-- Desktop Navigation (8-Screen MVP) -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-route="/" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+
+          <a href="/understand-ei" data-route="/understand-ei" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Understand EI</span>
+          </a>
+
+          <a href="/science-behind-ei" data-route="/science-behind-ei" aria-current="page" class="py-2 font-label text-label-md font-semibold text-primary border-b-2 border-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">The Science Behind EI</span>
+          </a>
+
+          <div class="relative group" data-nav-dropdown>
+            <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" class="inline-flex items-center gap-1 py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span data-design-text-token="label-md">Engineer EI</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full w-64 bg-light-surface border border-light-outline-variant rounded-md p-gutter-sm z-50">
+              <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" data-status="planned" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Structured Context Engineering</a>
+            </div>
+          </div>
+
+          <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">People Transformation</span>
+          </a>
+
+          <a href="/insights" data-route="/insights" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Insights</span>
+          </a>
+        </nav>
+
+        <!-- Header Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-header -->
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" data-component-id="button-header" data-component-type="button" data-component-variant="compact" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a Conversation</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- EI-X10: Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="/" data-route="/" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Home</a>
+          <a href="/understand-ei" data-route="/understand-ei" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Understand EI</a>
+          <a href="/science-behind-ei" data-route="/science-behind-ei" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg font-semibold bg-accent-teal-tint text-secondary">The Science Behind EI</a>
+          <details class="group">
+            <summary class="flex items-center justify-between px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle cursor-pointer list-none">
+              <span>Engineer EI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-4 flex flex-col gap-1 pb-2">
+              <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" data-status="planned" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Structured Context Engineering</a>
+            </div>
+          </details>
+          <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">People Transformation</a>
+          <a href="/insights" data-route="/insights" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Insights</a>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Start a Conversation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 1: HERO (THE SCIENCE BEHIND ENTERPRISE INTELLIGENCE) -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-muted">
+            <a href="/" data-route="/" class="hover:text-secondary">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary">The Science Behind EI</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-surface-subtle border border-light-outline-variant text-light-on-surface-muted font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">THE SCIENCE BEHIND EI · SIX CHALLENGES</span>
+                </span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">Why AI Needs More Than Data. It Needs to Understand Your Enterprise.</h1>
+
+              <div class="flex flex-col gap-gutter-md max-w-prose">
+                <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+                  AI can reason, generate and automate. But applying those capabilities to a complex organisation requires an understanding of its domain, processes, business rules, dependencies and decisions.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  That understanding cannot be assumed. It must be engineered.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <a href="#challenge-01" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Follow the Six-Part Argument</span>
+                </a>
+
+                <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-subtle hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Engineering EI</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Hero Architectural Diagram -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface-subtle border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl">
+                <!-- Desktop & Tablet SVG -->
+                <svg viewBox="0 0 560 320" class="hidden md:block w-full h-auto" role="img" aria-labelledby="science-hero-title">
+                  <title id="science-hero-title">Diagram showing fragmented organisational knowledge engineered into Enterprise Intelligence, which grounds AI systems</title>
+                  <defs>
+                    <pattern id="sci-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E7EBF0" stroke-width="0.75"></path>
+                    </pattern>
+                  </defs>
+                  <rect width="560" height="320" fill="url(#sci-grid)" rx="6"></rect>
+
+                  <!-- Column 1: Fragmented Knowledge -->
+                  <rect x="24" y="34" width="144" height="252" rx="6" fill="#FFFFFF" stroke="#687586" stroke-width="1.25" stroke-dasharray="4 3"></rect>
+                  <text x="96" y="58" text-anchor="middle" fill="#535F70" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">FRAGMENTED</text>
+                  <rect x="38" y="74" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="96" y="95" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11">People &amp; Tacit Rules</text>
+                  <rect x="38" y="118" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="96" y="139" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11">Docs &amp; Processes</text>
+                  <rect x="38" y="162" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="96" y="183" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11">Systems &amp; Code</text>
+                  <rect x="38" y="206" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="96" y="227" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11">Hidden Decisions</text>
+
+                  <!-- Arrow 1 -> 2 -->
+                  <line x1="172" y1="160" x2="204" y2="160" stroke="#16A6A1" stroke-width="2"></line>
+                  <polygon points="210,160 200,155 200,165" fill="#16A6A1"></polygon>
+
+                  <!-- Column 2: Enterprise Intelligence -->
+                  <rect x="214" y="54" width="160" height="212" rx="6" fill="#14243A"></rect>
+                  <text x="294" y="82" text-anchor="middle" fill="#16A6A1" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">ENGINEERED ASSET</text>
+                  <text x="294" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="14" font-weight="700">Enterprise</text>
+                  <text x="294" y="124" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="14" font-weight="700">Intelligence</text>
+                  <line x1="234" y1="142" x2="354" y2="142" stroke="#38475F" stroke-width="1"></line>
+                  <text x="294" y="164" text-anchor="middle" fill="#BAC8DB" font-family="Inter, sans-serif" font-size="11">Explicit Concepts</text>
+                  <text x="294" y="184" text-anchor="middle" fill="#BAC8DB" font-family="Inter, sans-serif" font-size="11">Connected Rules</text>
+                  <text x="294" y="204" text-anchor="middle" fill="#BAC8DB" font-family="Inter, sans-serif" font-size="11">System Dependencies</text>
+                  <text x="294" y="224" text-anchor="middle" fill="#BAC8DB" font-family="Inter, sans-serif" font-size="11">Governed Context</text>
+
+                  <!-- Arrow 2 -> 3 -->
+                  <line x1="378" y1="160" x2="410" y2="160" stroke="#3977B8" stroke-width="2"></line>
+                  <polygon points="416,160 406,155 406,165" fill="#3977B8"></polygon>
+
+                  <!-- Column 3: AI & Agentic Systems -->
+                  <rect x="420" y="74" width="116" height="172" rx="6" fill="#EAF1FF" stroke="#3977B8" stroke-width="1.5"></rect>
+                  <text x="478" y="102" text-anchor="middle" fill="#1A61A0" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">CATALYST</text>
+                  <text x="478" y="128" text-anchor="middle" fill="#14243A" font-family="Manrope, sans-serif" font-size="14" font-weight="700">AI Systems</text>
+                  <text x="478" y="156" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11">Reasoning</text>
+                  <text x="478" y="176" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11">Scenario Search</text>
+                  <text x="478" y="196" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11">Decision Support</text>
+                  <text x="478" y="216" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11">Automation</text>
+                </svg>
+
+                <!-- Mobile Vertical Flow -->
+                <div class="md:hidden flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-0.5">01 · STARTING POINT</span>
+                    <p class="font-headline text-label-lg text-primary">Fragmented Organisational Knowledge</p>
+                    <p class="font-body text-body-sm text-light-on-surface-muted">People, documents, processes, systems and hidden decisions</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-secondary text-[20px]">arrow_downward</span></div>
+                  <div class="bg-dark-surface text-dark-on-surface rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-accent-teal block mb-0.5">02 · ENGINEERED ASSET</span>
+                    <p class="font-headline text-label-lg text-dark-on-surface">Enterprise Intelligence</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-muted">Explicit concepts, connected rules, dependencies and governed context</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-tertiary text-[20px]">arrow_downward</span></div>
+                  <div class="bg-secondary-blue-tint border border-tertiary rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-tertiary block mb-0.5">03 · CATALYST</span>
+                    <p class="font-headline text-label-lg text-primary">AI &amp; Agentic Systems</p>
+                    <p class="font-body text-body-sm text-light-on-surface-secondary">Grounded reasoning, decision support and dependable automation</p>
+                  </div>
+                </div>
+
+                <figcaption class="mt-gutter-md flex items-center justify-between gap-gutter-md text-light-on-surface-muted font-mono text-mono-sm">
+                  <span>FIG 01 · ONE CONNECTED ARGUMENT</span>
+                  <span class="hidden sm:inline">SIX CHALLENGES</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Narrative Progression Strip -->
+          <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-md">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+              <a href="#challenge-01" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">01</span>
+                <span class="font-label text-label-md text-primary">Single Frame of Vision</span>
+              </a>
+              <a href="#challenge-02" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">02</span>
+                <span class="font-label text-label-md text-primary">Combinatorial Complexity</span>
+              </a>
+              <a href="#challenge-03" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">03</span>
+                <span class="font-label text-label-md text-primary">The IP Paradox</span>
+              </a>
+              <a href="#challenge-04" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">04</span>
+                <span class="font-label text-label-md text-primary">Context Extraction</span>
+              </a>
+              <a href="#challenge-05" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">05</span>
+                <span class="font-label text-label-md text-primary">Context Modelling</span>
+              </a>
+              <a href="#challenge-06" class="bg-light-surface border border-light-outline-variant rounded px-3 py-2 hover:border-secondary transition-colors duration-state-change">
+                <span class="font-mono text-mono-xs text-secondary block">06</span>
+                <span class="font-label text-label-md text-primary">Structured Context</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CHALLENGE 01 — THE SINGLE FRAME OF VISION -->
+      <section id="challenge-01" class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+            <!-- Executive Explanation -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary uppercase">01 · HUMAN COGNITIVE LIMITS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+                No individual can hold an entire complex system in view.
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+                An experienced professional may understand a large part of a system through years of work. Yet human attention and working memory operate within a limited frame: focusing on one part pushes other dependencies and behaviours outside immediate attention.
+              </p>
+
+              <!-- Relatable Example -->
+              <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-xs text-secondary">REAL-WORLD EXAMPLE · OIL WELL COMMISSIONING</span>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  Consider an experienced oil-industry foreman commissioning an oil well. He understands the operation deeply, yet cannot be expected to recall and articulate every relationship, safety dependency, and edge-case scenario simultaneously. The limit is human cognition—not the person&#39;s expertise.
+                </p>
+              </div>
+
+              <!-- Business Implication -->
+              <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+                <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+                <p class="font-body text-body-md text-primary font-medium text-pretty">
+                  Enterprise knowledge cannot depend exclusively on what individuals can remember or explain in the moment. It must be externalised into explicit models.
+                </p>
+              </div>
+            </div>
+
+            <!-- Visual Diagram: Viewing Window over Complex System -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl">
+                <!-- Desktop SVG -->
+                <svg viewBox="0 0 520 340" class="hidden sm:block w-full h-auto" role="img" aria-labelledby="frame-vision-title">
+                  <title id="frame-vision-title">A complex system of interconnected nodes with a single highlighted viewing window showing only a small subset at one time</title>
+                  <rect width="520" height="340" fill="#F7F8FA" rx="6"></rect>
+
+                  <!-- Dimmed Background Network Nodes -->
+                  <g stroke="#CBD5E1" stroke-width="1.25">
+                    <line x1="80" y1="60" x2="180" y2="110"></line><line x1="80" y1="60" x2="90" y2="170"></line>
+                    <line x1="90" y1="170" x2="180" y2="110"></line><line x1="90" y1="170" x2="110" y2="270"></line>
+                    <line x1="110" y1="270" x2="230" y2="250"></line><line x1="230" y1="250" x2="340" y2="270"></line>
+                    <line x1="340" y1="270" x2="430" y2="220"></line><line x1="430" y1="220" x2="420" y2="110"></line>
+                    <line x1="420" y1="110" x2="320" y2="65"></line><line x1="320" y1="65" x2="180" y2="110"></line>
+                  </g>
+                  <g fill="#E7EBF0" stroke="#94A3B8" stroke-width="1">
+                    <circle cx="80" cy="60" r="18"></circle><circle cx="90" cy="170" r="18"></circle>
+                    <circle cx="110" cy="270" r="18"></circle><circle cx="230" cy="250" r="18"></circle>
+                    <circle cx="340" cy="270" r="18"></circle><circle cx="430" cy="220" r="18"></circle>
+                    <circle cx="420" cy="110" r="18"></circle><circle cx="320" cy="65" r="18"></circle>
+                  </g>
+                  <text x="80" y="64" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">VALVE</text>
+                  <text x="90" y="174" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">SAFETY</text>
+                  <text x="110" y="274" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">SENSOR</text>
+                  <text x="230" y="254" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">PERMIT</text>
+                  <text x="340" y="274" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">CREW</text>
+                  <text x="430" y="224" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">LOG</text>
+                  <text x="420" y="114" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">TEST</text>
+                  <text x="320" y="69" text-anchor="middle" fill="#687586" font-family="IBM Plex Mono, monospace" font-size="9">RULE</text>
+
+                  <!-- Highlighted Single Frame of Vision -->
+                  <rect x="148" y="84" width="212" height="126" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#16A6A1" stroke-width="2.5"></rect>
+                  <text x="162" y="106" fill="#006A66" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">SINGLE FRAME OF VISION</text>
+                  <line x1="205" y1="150" x2="305" y2="150" stroke="#14243A" stroke-width="2"></line>
+                  <circle cx="205" cy="150" r="24" fill="#14243A"></circle>
+                  <text x="205" y="154" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Step A</text>
+                  <circle cx="305" cy="150" r="24" fill="#16A6A1"></circle>
+                  <text x="305" y="154" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Step B</text>
+                  <text x="254" y="195" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="11">Only immediate relationships stay in focus</text>
+                </svg>
+
+                <!-- Mobile Simplified Representation -->
+                <div class="sm:hidden flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface-subtle border border-secondary rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-secondary block mb-1">IN IMMEDIATE ATTENTION</span>
+                    <p class="font-headline text-label-lg text-primary">Step A → Step B</p>
+                    <p class="font-body text-body-sm text-light-on-surface-secondary">Only a small slice of the system fits in working memory at once.</p>
+                  </div>
+                  <div class="bg-light-surface-subtle border border-light-outline-variant rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-1">OUTSIDE IMMEDIATE VIEW</span>
+                    <p class="font-body text-body-sm text-light-on-surface-muted">Downstream valves, safety rules, permits, crew handoffs, sensors and edge cases remain out of sight unless explicitly modelled.</p>
+                  </div>
+                </div>
+
+                <figcaption class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-muted font-mono text-mono-xs">
+                  <span>FIG 02 · LIMITED WORKING MEMORY FRAME</span>
+                  <span>CHALLENGE 01</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Technical Depth on Demand -->
+          <details class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-label text-label-lg text-primary hover:text-secondary">
+              <span>Technical depth: Why working memory limits undermine interview-only discovery</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg font-body text-body-sm text-light-on-surface-muted">
+              <p>
+                In complex operations, experts rely on pattern recognition built over years. When asked to describe a workflow in a meeting or workshop, they naturally narrate the primary path they are currently thinking about—leaving conditional branches, rare exceptions, and cross-team dependencies unmentioned.
+              </p>
+              <p>
+                Externalising knowledge into shared visual and structural models removes the burden on recall. It lets teams inspect the whole system together, spot missing links, and validate edge cases systematically.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 3: CHALLENGE 02 — COMBINATORIAL COMPLEXITY OF USE CASES -->
+      <section id="challenge-02" class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">02 · SYSTEM COMPLEXITY</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              The number of possible scenarios grows as business dimensions interact.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              Even when each part of a business looks straightforward on its own, combinations multiply rapidly across products, customer types, states and rules. Writing 20–30 manual user stories does not establish systematic coverage.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- Left: Railway Reservation Example + Math -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg">
+              <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                <span class="font-mono text-mono-xs text-secondary">REAL-WORLD EXAMPLE · RAILWAY RESERVATION</span>
+                <p class="font-body text-body-md text-light-on-surface-secondary">
+                  A single railway reservation system must coordinate interacting business dimensions:
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Ticket types</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Train types</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Coaches</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Berths</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Passenger categories</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Booking-user roles</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Routes</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Booking states</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-xs text-primary">Payment states</span>
+                </div>
+
+                <!-- Explicit Theoretical vs Valid Distinction -->
+                <div class="bg-dark-surface text-dark-on-surface rounded p-gutter-lg flex flex-col gap-gutter-xs mt-1">
+                  <span class="font-mono text-mono-xs text-accent-teal">THEORETICAL COMBINATION SPACE (12 DIMENSIONS × 5 TYPES)</span>
+                  <p class="font-display text-headline-lg text-dark-on-surface tabular-nums">5¹² = 244,140,625</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted">
+                    The diagram shows selected dimensions. The calculation illustrates a theoretical example using twelve dimensions, each with five possible types.
+                  </p>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted">
+                    <strong class="text-dark-on-surface font-semibold">Important distinction:</strong> This is the <em>theoretical combination count</em>, not the number of valid business scenarios. Real business rules, constraints and dependencies eliminate invalid combinations.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+                <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+                <p class="font-body text-body-md text-primary font-medium text-pretty">
+                  Scenario discovery requires a structured understanding of the domain—not just a collection of manually written user stories.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Combination Expansion & Rule Pruning Diagram -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface-subtle border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl h-full flex flex-col justify-between">
+                <!-- Desktop SVG -->
+                <svg viewBox="0 0 520 330" class="hidden sm:block w-full h-auto" role="img" aria-labelledby="combo-diagram-title">
+                  <title id="combo-diagram-title">Diagram showing interacting dimensions expanding into a large theoretical space, then narrowed by domain rules and constraints into valid business scenarios</title>
+                  <rect width="520" height="330" fill="#FFFFFF" rx="6" stroke="#E7EBF0"></rect>
+
+                  <!-- Left: Dimensions -->
+                  <text x="24" y="34" fill="#535F70" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">DIMENSIONS</text>
+                  <rect x="24" y="48" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#14243A"></rect>
+                  <text x="82" y="69" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11" font-weight="500">Ticket &amp; Train</text>
+                  <rect x="24" y="94" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#14243A"></rect>
+                  <text x="82" y="115" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11" font-weight="500">Coach &amp; Berth</text>
+                  <rect x="24" y="140" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#14243A"></rect>
+                  <text x="82" y="161" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11" font-weight="500">Passenger &amp; Role</text>
+                  <rect x="24" y="186" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#14243A"></rect>
+                  <text x="82" y="207" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11" font-weight="500">Booking State</text>
+                  <rect x="24" y="232" width="116" height="34" rx="4" fill="#F7F8FA" stroke="#14243A"></rect>
+                  <text x="82" y="253" text-anchor="middle" fill="#14243A" font-family="Inter, sans-serif" font-size="11" font-weight="500">Payment State</text>
+
+                  <!-- Expanding Lines -->
+                  <g stroke="#94A3B8" stroke-width="1">
+                    <line x1="140" y1="65" x2="205" y2="90"></line><line x1="140" y1="111" x2="205" y2="115"></line>
+                    <line x1="140" y1="157" x2="205" y2="157"></line><line x1="140" y1="203" x2="205" y2="195"></line>
+                    <line x1="140" y1="249" x2="205" y2="230"></line>
+                  </g>
+
+                  <!-- Middle: Theoretical Space -->
+                  <rect x="206" y="48" width="132" height="218" rx="6" fill="#F7F8FA" stroke="#687586" stroke-dasharray="4 3"></rect>
+                  <text x="272" y="72" text-anchor="middle" fill="#535F70" font-family="IBM Plex Mono, monospace" font-size="9">THEORETICAL SPACE</text>
+                  <text x="272" y="102" text-anchor="middle" fill="#14243A" font-family="Manrope, sans-serif" font-size="13" font-weight="700">244M+</text>
+                  <text x="272" y="120" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="10">Raw combinations</text>
+                  <line x1="222" y1="138" x2="322" y2="138" stroke="#E7EBF0"></line>
+                  <text x="272" y="160" text-anchor="middle" fill="#006A66" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">DOMAIN RULES</text>
+                  <text x="272" y="178" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="10">Prune invalid</text>
+                  <text x="272" y="194" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="10">combinations</text>
+                  <text x="272" y="218" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="10">Isolate real rules</text>
+                  <text x="272" y="234" text-anchor="middle" fill="#535F70" font-family="Inter, sans-serif" font-size="10">&amp; state transitions</text>
+
+                  <!-- Arrow to Valid Scenarios -->
+                  <line x1="340" y1="157" x2="366" y2="157" stroke="#16A6A1" stroke-width="2"></line>
+                  <polygon points="372,157 362,152 362,162" fill="#16A6A1"></polygon>
+
+                  <!-- Right: Valid Scenarios -->
+                  <rect x="374" y="68" width="124" height="178" rx="6" fill="#F2FFFD" stroke="#16A6A1" stroke-width="1.75"></rect>
+                  <text x="436" y="94" text-anchor="middle" fill="#006A66" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">VALID COVERAGE</text>
+                  <text x="436" y="120" text-anchor="middle" fill="#14243A" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Valid Business</text>
+                  <text x="436" y="136" text-anchor="middle" fill="#14243A" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Scenarios</text>
+                  <text x="436" y="168" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="10">Explored systematically</text>
+                  <text x="436" y="184" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="10">by AI + Domain Model</text>
+                  <rect x="392" y="202" width="88" height="26" rx="4" fill="#14243A"></rect>
+                  <text x="436" y="219" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9">GOVERNED</text>
+                </svg>
+
+                <!-- Mobile Simplified Flow -->
+                <div class="sm:hidden flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted block">1. INTERACTING DIMENSIONS</span>
+                    <p class="font-body text-body-sm text-primary">Ticket, train, coach, berth, passenger, route &amp; state rules multiply rapidly.</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-secondary text-[20px]">arrow_downward</span></div>
+                  <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-secondary block">2. DOMAIN MODEL PRUNING</span>
+                    <p class="font-body text-body-sm text-primary">Business rules and constraints eliminate invalid combinations.</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-secondary text-[20px]">arrow_downward</span></div>
+                  <div class="bg-accent-teal-tint border border-secondary rounded p-gutter-md">
+                    <span class="font-mono text-mono-xs text-secondary block">3. VALID SCENARIO COVERAGE</span>
+                    <p class="font-body text-body-sm text-primary">AI explores valid scenarios systematically using the domain model.</p>
+                  </div>
+                </div>
+
+                <figcaption class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-muted font-mono text-mono-xs">
+                  <span>FIG 03 · THEORETICAL VS VALID SCENARIOS</span>
+                  <span>CHALLENGE 02</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Technical Depth on Demand -->
+          <details class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-label text-label-lg text-primary hover:text-secondary">
+              <span>Technical depth: Why a class diagram alone is not enough for AI scenario exploration</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg font-body text-body-sm text-light-on-surface-muted">
+              <p>
+                A static class diagram shows entities and structural associations, but it does not capture which state transitions are permitted, which booking rules conflict, or how payment status constrains seat allocation.
+              </p>
+              <p>
+                To help AI explore valid scenarios reliably, teams must supply explicit domain rules, valid state machines, constraints, and behavioural logic alongside the structural model.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CHALLENGE 03 — THE INTELLECTUAL PROPERTY PARADOX -->
+      <section id="challenge-03" class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+            <!-- Left: Executive Narrative -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary uppercase">03 · HIDDEN INTELLECTUAL CAPITAL</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+                Your most valuable intellectual property may not be explicitly represented anywhere.
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+                Organisations want AI to leverage their institutional strengths—yet much of that knowledge resides informally in the minds of engineers, analysts and subject matter experts rather than in standardised, accessible form.
+              </p>
+
+              <!-- Automotive Analogy -->
+              <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-xs text-secondary">ANALOGY · AUTOMOTIVE ENGINEERING</span>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  The intellectual property of an automotive company is not limited to the finished vehicle. It includes the engineering knowledge, designs, models and decisions that made the vehicle possible.
+                </p>
+              </div>
+
+              <!-- Signature Statement -->
+              <blockquote class="bg-dark-surface text-dark-on-surface rounded-md p-gutter-lg">
+                <p class="font-headline text-headline-sm text-dark-on-surface text-pretty">
+                  &#34;The most valuable IP of a software engineering company is not merely the code it ships. It is the engineering knowledge, domain models, design decisions, rules and reusable solution patterns that make that code possible.&#34;
+                </p>
+              </blockquote>
+
+              <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+                <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+                <p class="font-body text-body-md text-primary font-medium text-pretty">
+                  Before an organisation can systematically reuse its intellectual capital through AI, it must make that knowledge visible and accessible.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Visible Output vs Deeper Engineering IP -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                <!-- Surface Layer -->
+                <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
+                    <span class="font-mono text-mono-xs text-tertiary">VISIBLE SURFACE LAYER</span>
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted">SHIPPED OUTPUTS</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                    <div class="bg-light-surface border border-light-outline-variant rounded p-3 text-center font-label text-label-md text-primary">Applications</div>
+                    <div class="bg-light-surface border border-light-outline-variant rounded p-3 text-center font-label text-label-md text-primary">Source Code</div>
+                    <div class="bg-light-surface border border-light-outline-variant rounded p-3 text-center font-label text-label-md text-primary">Documents</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-gutter-sm text-secondary font-mono text-mono-xs text-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px] shrink-0">arrow_upward</span>
+                  <span>BUILT UPON DEEPER INTELLECTUAL CAPITAL</span>
+                  <span class="material-symbols-outlined text-[18px] shrink-0">arrow_upward</span>
+                </div>
+
+                <!-- Deeper Layer -->
+                <div class="bg-dark-surface text-dark-on-surface rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-mono-xs text-accent-teal">DEEPER FOUNDATION LAYER</span>
+                    <span class="font-mono text-mono-xs text-dark-on-surface-muted">OFTEN IMPLICIT</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Domain knowledge</div>
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Engineering models</div>
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Business rules</div>
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Design decisions</div>
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Solution patterns</div>
+                    <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Reusable practices</div>
+                  </div>
+                </div>
+
+                <figcaption class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2 text-light-on-surface-muted font-mono text-mono-xs">
+                  <span>FIG 04 · THE INTELLECTUAL PROPERTY PARADOX</span>
+                  <span>CHALLENGE 03</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <details class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-label text-label-lg text-primary hover:text-secondary">
+              <span>Technical depth: Why source code alone does not preserve design intent</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-muted">
+              Code captures <em>what</em> was implemented at a point in time, not <em>why</em> trade-offs were chosen, which regulatory constraints shaped the logic, or how domain concepts relate across separate repositories. Without explicit engineering models and decision records, both new engineers and AI tools are forced to guess intent from implementation details.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CHALLENGE 04 — THE CONTEXT EXTRACTION CHALLENGE -->
+      <section id="challenge-04" class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">04 · CONTEXT EXTRACTION</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              The knowledge exists. Extracting it is the challenge.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              Extracting information from existing artefacts is only part of the work. Eliciting tacit knowledge from people is harder: it requires willingness to share, structured facilitation, and domain-literate engineers—because even cooperative experts cannot recall everything on demand.
+            </p>
+          </div>
+
+          <!-- Two Streams -> Structured Extraction & Validation -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Stream 1: Artefacts -->
+            <div class="lg:col-span-4 bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-tertiary block mb-1">STREAM 01 · EXPLICIT SOURCES</span>
+                <h3 class="font-headline text-headline-sm text-primary">Knowledge in Artefacts</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-muted">
+                <li>Documents &amp; policies</li>
+                <li>Requirements &amp; specifications</li>
+                <li>Process &amp; architecture diagrams</li>
+                <li>Source code &amp; existing systems</li>
+              </ul>
+            </div>
+
+            <!-- Stream 2: People -->
+            <div class="lg:col-span-4 bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">STREAM 02 · TACIT SOURCES</span>
+                <h3 class="font-headline text-headline-sm text-primary">Knowledge in People</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-muted">
+                <li>Engineers &amp; architects</li>
+                <li>Business analysts</li>
+                <li>Subject matter experts</li>
+                <li>Operational teams &amp; decision-makers</li>
+              </ul>
+            </div>
+
+            <!-- Convergence: Structured Extraction & Validation -->
+            <div class="lg:col-span-4 bg-dark-surface text-dark-on-surface rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-accent-teal block mb-1">STRUCTURED EXTRACTION</span>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface">Elicitation &amp; Validation</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-muted mt-2">
+                  Combines artefact analysis with guided expert facilitation to surface implicit rules, resolve contradictions and validate accuracy.
+                </p>
+              </div>
+              <span class="font-mono text-mono-xs text-accent-teal">METHODS + COLLABORATION</span>
+            </div>
+          </div>
+
+          <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+            <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+            <p class="font-body text-body-md text-primary font-medium text-pretty">
+              Knowledge extraction is not just a document-ingestion exercise. It requires engineering methods and human collaboration.
+            </p>
+          </div>
+
+          <details class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-label text-label-lg text-primary hover:text-secondary">
+              <span>Technical depth: Why automated document ingestion misses tacit rules</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-muted">
+              Documents are frequently outdated, incomplete, or written for a narrow audience. Critical operational exceptions and workarounds often live only in experienced staff. Structured elicitation pairs artefact extraction with targeted, model-guided interviews so tacit rules are surfaced and verified before modelling.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 6: CHALLENGE 05 — THE CONTEXT MODELLING CHALLENGE -->
+      <section id="challenge-05" class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">05 · CONTEXT MODELLING</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Extracted information is not yet Enterprise Intelligence.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              Disconnected documents and isolated requirements do not provide a coherent understanding of the enterprise. Extracted knowledge must be modelled into an explicit, connected structure—requiring genuine information-modelling skill.
+            </p>
+          </div>
+
+          <!-- Visual Transformation: Unstructured Notes -> Explicit Domain Model -->
+          <figure class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <!-- Left: Raw Extracted Information -->
+              <div class="lg:col-span-4 bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-xs text-light-on-surface-muted">RAW EXTRACTED INPUTS</span>
+                <p class="font-headline text-label-lg text-primary">Unstructured Information</p>
+                <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-muted">
+                  <li>Interview notes &amp; transcripts</li>
+                  <li>Disconnected requirements</li>
+                  <li>Scattered policy clauses</li>
+                  <li>System logs &amp; code snippets</li>
+                </ul>
+              </div>
+
+              <!-- Center Arrow -->
+              <div class="lg:col-span-2 flex flex-col items-center justify-center gap-1 py-2">
+                <span class="font-mono text-mono-xs text-secondary text-center">STRUCTURAL<br>MODELLING</span>
+                <span class="material-symbols-outlined text-secondary text-[28px] lg:hidden" aria-hidden="true">arrow_downward</span>
+                <span class="material-symbols-outlined text-secondary text-[28px] hidden lg:inline-block" aria-hidden="true">arrow_forward</span>
+              </div>
+
+              <!-- Right: Explicit Domain Model (6 Dimensions) -->
+              <div class="lg:col-span-6 bg-dark-surface text-dark-on-surface rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-xs text-accent-teal block mb-1">EXPLICIT DOMAIN MODEL</span>
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface">Connected Enterprise Representation</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Entities &amp; attributes</div>
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Relationships &amp; dependencies</div>
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Business rules &amp; constraints</div>
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">States &amp; transitions</div>
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Processes &amp; behaviours</div>
+                  <div class="bg-dark-surface-elevated border border-dark-outline rounded p-3 font-body text-body-sm text-dark-on-surface">Decision logic &amp; conditions</div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="mt-gutter-lg pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-muted font-mono text-mono-xs">
+              <span>FIG 05 · FROM RAW INFORMATION TO EXPLICIT MODEL</span>
+              <span>CHALLENGE 05</span>
+            </figcaption>
+          </figure>
+
+          <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+            <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+            <p class="font-body text-body-md text-primary font-medium text-pretty">
+              The value comes not merely from collecting information, but from making its meaning, relationships and constraints explicit.
+            </p>
+          </div>
+
+          <details class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-label text-label-lg text-primary hover:text-secondary">
+              <span>Technical depth: Context modelling as an engineering discipline</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-muted">
+              Context modelling is not simply drawing boxes or storing files in a vector database. It requires structural thinking: defining canonical business terms, separating static entity definitions from dynamic state transitions, and making conditional decision rules unambiguous so both software systems and AI agents interpret them consistently.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CHALLENGE 06 — WHY AI NEEDS STRUCTURED CONTEXT -->
+      <section id="challenge-06" class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">06 · STRUCTURED CONTEXT FOR AI</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Don&#39;t give AI more information. Give AI better-structured information.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              External LLMs provide powerful general reasoning capabilities. However, they do not automatically possess the proprietary knowledge, internal business rules, operational dependencies and decision logic of a particular organisation.
+            </p>
+          </div>
+
+          <!-- Inside-Out vs Outside-In Comparison -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+            <!-- Inside-Out Approach -->
+            <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">INSIDE-OUT APPROACH · RECOMMENDED ARCHITECTURE</span>
+                <h3 class="font-headline text-headline-md text-primary">Build around Enterprise Intelligence</h3>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-secondary text-pretty">
+                Establishes organisational context as an architectural foundation while continuing to leverage external LLM reasoning capabilities.
+              </p>
+              <ol class="flex flex-col gap-gutter-sm font-body text-body-md text-primary">
+                <li class="flex items-start gap-gutter-sm"><span class="font-mono text-mono-sm text-secondary font-semibold">01</span><span>Discover organisational knowledge across people and artefacts.</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="font-mono text-mono-sm text-secondary font-semibold">02</span><span>Extract and validate relevant domain context.</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="font-mono text-mono-sm text-secondary font-semibold">03</span><span>Model entities, relationships, rules and behaviours.</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="font-mono text-mono-sm text-secondary font-semibold">04</span><span>Structure, govern and secure the resulting context.</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="font-mono text-mono-sm text-secondary font-semibold">05</span><span>Make it reusable by people, applications and AI systems.</span></li>
+              </ol>
+            </div>
+
+            <!-- Outside-In Approach -->
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-xs text-tertiary block mb-1">OUTSIDE-IN APPROACH · PLATFORM-FIRST</span>
+                  <h3 class="font-headline text-headline-md text-primary">Start with platform, retrofit context</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  Platform-first AI adoption can produce early use cases and tangible benefits. However, scaling across complex enterprise operations becomes difficult when organisational knowledge, business rules and dependencies remain fragmented.
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                  General LLM reasoning and proprietary enterprise context must work together—neither replaces the other.
+                </p>
+              </div>
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md">
+                <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-1">CONTEXT EFFICIENCY NOTE</span>
+                <p class="font-body text-body-sm text-light-on-surface-muted">
+                  Well-structured representations may reduce redundancy and improve context relevance, depending on the task and the preservation of necessary semantics.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-lg">
+            <span class="font-mono text-mono-xs text-secondary block mb-1">BUSINESS IMPLICATION</span>
+            <p class="font-body text-body-md text-primary font-medium text-pretty">
+              AI adoption should be built around the organisation&#39;s knowledge—not the assumption that an AI platform will independently understand the organisation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: FINAL SYNTHESIS — FROM ORGANISATIONAL KNOWLEDGE TO ENTERPRISE INTELLIGENCE -->
+      <section id="synthesis" class="bg-dark-surface text-dark-on-surface py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-2xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-accent-teal uppercase">SYNTHESIS · THE COMPLETE ARCHITECTURE</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              From human intellectual capital to dependable AI.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+              When these six challenges are addressed together, Enterprise Intelligence becomes a durable asset that strengthens both your people and your AI investments.
+            </p>
+          </div>
+
+          <!-- Synthesis Architecture: 5-Tier Knowledge-to-EI-to-AI Flow + Platform Transformation Enabling Layer -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Left: 5-Tier Flow -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+              <div class="bg-dark-surface-elevated border border-dark-outline rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-mono text-mono-xs text-accent-teal block">01 · THE SOURCE (KNOWLEDGE)</span>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface">Human Intellectual Capital</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-muted">Domain expertise, operational experience, decisions and engineering artefacts</p>
+              </div>
+
+              <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-accent-teal text-[22px]">arrow_downward</span></div>
+
+              <div class="bg-dark-surface-elevated border border-dark-outline rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-mono text-mono-xs text-accent-teal block">02 · ENABLING CAPABILITY (PEOPLE)</span>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface">People Transformation</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-muted">Develops the capabilities to discover, elicit and model organisational knowledge</p>
+              </div>
+
+              <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-accent-teal text-[22px]">arrow_downward</span></div>
+
+              <div class="bg-dark-surface-elevated border border-dark-outline rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-mono text-mono-xs text-accent-teal block">03 · ENGINEERING DISCIPLINE</span>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface">Structured Context Engineering</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-muted">Transforms organisational knowledge into structured, governed Enterprise Intelligence</p>
+              </div>
+
+              <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-accent-teal text-[22px]">arrow_downward</span></div>
+
+              <div class="bg-light-surface text-primary rounded-md p-gutter-lg flex flex-col gap-1 border-2 border-accent-teal">
+                <span class="font-mono text-mono-xs text-secondary block">04 · ENGINEERED ASSET</span>
+                <h3 class="font-headline text-headline-md text-primary">Enterprise Intelligence</h3>
+                <p class="font-body text-body-sm text-light-on-surface-secondary">Structured, connected, governed and reusable organisational knowledge</p>
+              </div>
+
+              <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-accent-teal text-[22px]">arrow_downward</span></div>
+
+              <div class="bg-secondary-blue-tint text-primary border border-tertiary rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-mono text-mono-xs text-tertiary block">05 · CATALYST</span>
+                <h3 class="font-headline text-headline-sm text-primary">AI / Agentic AI</h3>
+                <p class="font-body text-body-sm text-light-on-surface-secondary">Uses Enterprise Intelligence alongside external LLM reasoning capabilities</p>
+              </div>
+            </div>
+
+            <!-- Right: Platform Transformation Enabling Layer -->
+            <div class="lg:col-span-4 bg-dark-surface-elevated border border-accent-teal rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-xs text-accent-teal block mb-1">ENABLING ARCHITECTURAL LAYER · PLATFORMS</span>
+                  <h3 class="font-headline text-headline-md text-dark-on-surface">Platform Transformation</h3>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-muted text-pretty">
+                  Provides the technology architecture, infrastructure, integrations and operational capabilities required to sustain and operationalise Enterprise Intelligence and AI.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline">
+                <span class="font-mono text-mono-xs text-accent-teal">WHAT IT ENABLES</span>
+                <div class="bg-dark-surface border border-dark-outline rounded p-3">
+                  <span class="font-label text-label-md text-dark-on-surface block">Technology Architecture</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-muted">Durable foundations for structured context</span>
+                </div>
+                <div class="bg-dark-surface border border-dark-outline rounded p-3">
+                  <span class="font-label text-label-md text-dark-on-surface block">Infrastructure &amp; Integrations</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-muted">Connects Enterprise Intelligence with systems and AI</span>
+                </div>
+                <div class="bg-dark-surface border border-dark-outline rounded p-3">
+                  <span class="font-label text-label-md text-dark-on-surface block">Operationalisation</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-muted">Sustains governance, access and runtime reliability</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-dark-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div>
+              <p class="font-headline text-headline-md text-dark-on-surface">AI is the catalyst. Enterprise Intelligence is the foundation.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent-teal-dark text-on-secondary font-label text-label-lg hover:bg-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Enterprise Intelligence Engineering</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="/" data-route="/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-dark-outline bg-dark-surface-elevated text-dark-on-surface font-label text-label-lg hover:border-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Back to Overview</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- EI-X02: Standard Global Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-2xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <a href="/" data-route="/" class="font-headline text-headline-sm text-primary hover:text-secondary">Enterprise Intelligence Hub</a>
+          <p class="font-body text-body-sm text-light-on-surface-muted">EI First. AI Next. Enterprise Intelligence is the Foundation. AI is the Catalyst.</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-muted pt-gutter-sm">© Enterprise Intelligence Hub. All rights reserved.</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Navigation</span>
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-surface-secondary">
+            <a href="/understand-ei" data-route="/understand-ei" data-status="planned" class="hover:text-secondary py-1">Understand EI</a>
+            <a href="/science-behind-ei" data-route="/science-behind-ei" class="hover:text-secondary py-1">The Science Behind EI</a>
+            <a href="/engineer-ei" data-route="/engineer-ei" data-status="planned" class="hover:text-secondary py-1">Engineer EI</a>
+            <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="hover:text-secondary py-1">People Transformation</a>
+            <a href="/insights" data-route="/insights" data-status="planned" class="hover:text-secondary py-1">Insights</a>
+            <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="hover:text-secondary py-1">Start a Conversation</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Executive Enquiries</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted">Discuss how Enterprise Intelligence applies to your organisation.</p>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary py-1">
+            <span>Start a Conversation</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          if (isHidden) {
+            nav.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

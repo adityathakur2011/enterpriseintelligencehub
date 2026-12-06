@@ -1,0 +1,777 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EI-C01 — Start a Conversation | Enterprise Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'charcoal': '#202B38',
+        'off-white': '#F7F8FA',
+        'pure-white': '#FFFFFF',
+        'slate-grey': '#687586',
+        'light-grey': '#E7EBF0',
+        'accent-teal': '#16A6A1',
+        'accent-teal-dark': '#006A66',
+        'accent-teal-tint': '#F2FFFD',
+        'secondary-blue': '#3977B8',
+        'secondary-blue-tint': '#EAF1FF',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#006A66',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#1A61A0',
+        'on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F7F8FA',
+        'light-surface-container': '#E7EBF0',
+        'light-on-surface': '#14243A',
+        'light-on-surface-secondary': '#202B38',
+        'light-on-surface-muted': '#535F70',
+        'light-outline': '#687586',
+        'light-outline-variant': '#E7EBF0',
+        'dark-surface': '#14243A',
+        'dark-surface-elevated': '#202B38',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#BAC8DB',
+        'dark-outline': '#38475F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-reveal': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- EI-X01: Sticky Executive Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark -> Homepage -->
+        <a href="/" data-route="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+          <span class="font-headline text-headline-sm text-primary tracking-tight">Enterprise Intelligence Hub</span>
+        </a>
+
+        <!-- Desktop Navigation (8-Screen MVP) -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-route="/" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+
+          <a href="/understand-ei" data-route="/understand-ei" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Understand EI</span>
+          </a>
+
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">The Science Behind EI</span>
+          </a>
+
+          <div class="relative group" data-nav-dropdown>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="inline-flex items-center gap-1 py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span data-design-text-token="label-md">Engineer EI</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full w-64 bg-light-surface border border-light-outline-variant rounded-md p-gutter-sm z-50">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Structured Context Engineering</a>
+            </div>
+          </div>
+
+          <a href="/people-transformation" data-route="/people-transformation" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">People Transformation</span>
+          </a>
+
+          <a href="/insights" data-route="/insights" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Insights</span>
+          </a>
+        </nav>
+
+        <!-- Header Active Destination Indicator + Mobile Toggle (Non-competing on C01) -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#enquiry-form" aria-current="page" data-component-id="button-header" data-component-type="button" data-component-variant="compact" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-secondary bg-accent-teal-tint text-secondary font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a Conversation</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- EI-X10: Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="/" data-route="/" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Home</a>
+          <a href="/understand-ei" data-route="/understand-ei" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Understand EI</a>
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">The Science Behind EI</a>
+          <details class="group">
+            <summary class="flex items-center justify-between px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle cursor-pointer list-none">
+              <span>Engineer EI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-4 flex flex-col gap-1 py-1">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Structured Context Engineering</a>
+            </div>
+          </details>
+          <a href="/people-transformation" data-route="/people-transformation" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">People Transformation</a>
+          <a href="/insights" data-route="/insights" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Insights</a>
+          <a href="#enquiry-form" aria-current="page" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-md py-2.5 rounded border border-secondary bg-accent-teal-tint text-secondary font-label text-label-lg">Start a Conversation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 1: HERO -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-muted">
+            <a href="/" data-route="/" class="hover:text-secondary">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary">Start a Conversation</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-surface-subtle border border-light-outline-variant text-light-on-surface-muted font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">EXECUTIVE ENQUIRY · INITIAL CONVERSATION</span>
+                </span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">Let&#39;s Start with a Conversation.</h1>
+
+              <div class="flex flex-col gap-gutter-md max-w-prose">
+                <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+                  Every organisation has a different combination of knowledge, people, processes and technology. Before recommending an approach to Enterprise Intelligence or AI adoption, we would like to understand your organisation, the challenges you are addressing and what you want to achieve.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  A useful conversation is the first step.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Architectural Convergence Diagram -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface-subtle border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl">
+                <!-- Desktop SVG -->
+                <svg viewBox="0 0 540 270" class="hidden sm:block w-full h-auto" role="img" aria-labelledby="conv-hero-title">
+                  <title id="conv-hero-title">Architectural convergence diagram showing organisational challenges and ambitions leading into a structured executive conversation</title>
+                  <rect width="540" height="270" fill="#FFFFFF" rx="6" stroke="#E7EBF0"></rect>
+
+                  <!-- Left: Context Inputs -->
+                  <text x="24" y="34" fill="#535F70" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">YOUR ORGANISATIONAL CONTEXT</text>
+                  <rect x="24" y="50" width="168" height="36" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="108" y="72" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Knowledge &amp; complexity</text>
+                  <rect x="24" y="96" width="168" height="36" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="108" y="118" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">People &amp; capabilities</text>
+                  <rect x="24" y="142" width="168" height="36" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="108" y="164" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Systems &amp; architecture</text>
+                  <rect x="24" y="188" width="168" height="36" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="108" y="210" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">AI ambitions &amp; priorities</text>
+
+                  <!-- Converging Lines -->
+                  <g stroke="#16A6A1" stroke-width="1.5">
+                    <line x1="192" y1="68" x2="262" y2="122"></line>
+                    <line x1="192" y1="114" x2="262" y2="132"></line>
+                    <line x1="192" y1="160" x2="262" y2="142"></line>
+                    <line x1="192" y1="206" x2="262" y2="152"></line>
+                  </g>
+                  <polygon points="270,137 258,131 258,143" fill="#16A6A1"></polygon>
+
+                  <!-- Right: Executive Conversation -->
+                  <rect x="274" y="50" width="242" height="174" rx="6" fill="#14243A"></rect>
+                  <text x="395" y="78" text-anchor="middle" fill="#16A6A1" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">EXPLORATORY FIRST STEP</text>
+                  <text x="395" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="14" font-weight="700">Executive Conversation</text>
+                  <rect x="294" y="124" width="202" height="26" rx="4" fill="#202B38" stroke="#2D3F59"></rect>
+                  <text x="395" y="141" text-anchor="middle" fill="#E7EBF0" font-family="Inter, sans-serif" font-size="10">Understand before recommending</text>
+                  <rect x="294" y="158" width="202" height="26" rx="4" fill="#202B38" stroke="#2D3F59"></rect>
+                  <text x="395" y="175" text-anchor="middle" fill="#E7EBF0" font-family="Inter, sans-serif" font-size="10">Identify relevant starting areas</text>
+                </svg>
+
+                <!-- Mobile Flow -->
+                <div class="sm:hidden flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface border border-light-outline-variant rounded p-3">
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-1">YOUR ORGANISATIONAL CONTEXT</span>
+                    <p class="font-body text-body-sm text-primary">Knowledge &amp; complexity · People &amp; capabilities · Systems · AI priorities</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-secondary text-[18px]">arrow_downward</span></div>
+                  <div class="bg-dark-surface text-dark-on-surface rounded p-4">
+                    <span class="font-mono text-mono-xs text-accent-teal block mb-1">EXPLORATORY FIRST STEP</span>
+                    <p class="font-headline text-headline-sm text-dark-on-surface">Executive Conversation</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-muted mt-1">Understand your situation before recommending where to begin</p>
+                  </div>
+                </div>
+
+                <figcaption class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2 text-light-on-surface-muted font-mono text-mono-xs">
+                  <span>FIG 01 · CONTEXT-FIRST ENGAGEMENT</span>
+                  <span>EI-C01</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHAT WOULD YOU LIKE TO EXPLORE? (4 CONVERSATION PATHWAYS) -->
+      <section class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">01 · CONVERSATION PATHWAYS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              What would you like to explore?
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              These are conversation topics—not rigid or mutually exclusive service packages. Select one or more in the enquiry form below.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">01 · ENTERPRISE INTELLIGENCE</span>
+              <h3 class="font-headline text-headline-md text-primary">Enterprise Intelligence</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted">Understand how organisational knowledge currently exists across people, processes, systems and documents, and how it can become a structured, accessible and reusable enterprise asset.</p>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">02 · ENTERPRISE INTELLIGENCE ENGINEERING</span>
+              <h3 class="font-headline text-headline-md text-primary">Enterprise Intelligence Engineering</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted">Explore how EIH can help discover, extract, model, govern and operationalise organisational knowledge.</p>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">03 · PEOPLE TRANSFORMATION</span>
+              <h3 class="font-headline text-headline-md text-primary">People Transformation</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted">Discuss how teams can develop systems thinking, context modelling and engineering capabilities for the AI era.</p>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">04 · AI &amp; AGENTIC SYSTEMS</span>
+              <h3 class="font-headline text-headline-md text-primary">AI and Agentic Systems</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted">Explore how structured organisational context can support AI adoption, agentic workflows, decision support and dependable automation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ENQUIRY FORM (DOMINANT CONVERSION ACTION) -->
+      <section id="enquiry-form" class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+          <!-- Left: Form Guidance & What Happens Next -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary uppercase">02 · INITIATE CONTACT</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+                Share a little context to start the conversation.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-secondary text-pretty">
+                We would like to understand your organisation before recommending where to begin. A few sentences about your situation are enough.
+              </p>
+            </div>
+
+            <!-- What Happens Next -->
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-xs text-secondary uppercase">WHAT HAPPENS NEXT</span>
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-xs text-secondary block">01 · WE UNDERSTAND</span>
+                  <p class="font-body text-body-sm text-primary mt-0.5">We review the organisational context, challenge and objectives you have shared.</p>
+                </div>
+                <div>
+                  <span class="font-mono text-mono-xs text-secondary block">02 · WE EXPLORE</span>
+                  <p class="font-body text-body-sm text-primary mt-0.5">We arrange an initial discussion to understand the situation and identify relevant areas to explore.</p>
+                </div>
+                <div>
+                  <span class="font-mono text-mono-xs text-secondary block">03 · WE DEFINE A WAY FORWARD</span>
+                  <p class="font-body text-body-sm text-primary mt-0.5">If there is a mutual fit, we discuss an appropriate scope and potential engagement.</p>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-muted pt-gutter-sm border-t border-light-outline-variant">
+                The first conversation is exploratory—with no automatic sales process, fixed-duration assessment or commitment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Executive Enquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="executive-enquiry-form" novalidate data-integration-status="pending" class="bg-light-surface-subtle border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-2xl flex flex-col gap-gutter-lg">
+              <!-- Integration Status Notice -->
+              <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm" role="note">
+                <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p class="font-body text-body-sm text-light-on-surface-muted">
+                  <strong class="text-primary font-semibold">Enquiry backend integration pending:</strong> Form validation is active, and the form is ready for connection to a live enquiry-handling endpoint.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="full-name" class="block font-label text-label-md font-semibold text-primary mb-1.5">
+                    Full name <span class="text-secondary" aria-hidden="true">*</span>
+                  </label>
+                  <input id="full-name" name="fullName" type="text" required autocomplete="name" placeholder="e.g. Priya Ramanathan" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                  <p id="error-full-name" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="business-email" class="block font-label text-label-md font-semibold text-primary mb-1.5">
+                    Business email <span class="text-secondary" aria-hidden="true">*</span>
+                  </label>
+                  <input id="business-email" name="businessEmail" type="email" required autocomplete="email" placeholder="e.g. name@company.com" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                  <p id="error-business-email" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="organisation" class="block font-label text-label-md font-semibold text-primary mb-1.5">
+                    Organisation <span class="text-secondary" aria-hidden="true">*</span>
+                  </label>
+                  <input id="organisation" name="organisation" type="text" required autocomplete="organization" placeholder="e.g. Northbridge Systems" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                  <p id="error-organisation" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="role" class="block font-label text-label-md font-semibold text-primary mb-1.5">
+                    Your role <span class="text-secondary" aria-hidden="true">*</span>
+                  </label>
+                  <input id="role" name="role" type="text" required autocomplete="organization-title" placeholder="e.g. CTO, Head of Engineering, CEO" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                  <p id="error-role" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Multi-select Topics -->
+              <fieldset id="topics-fieldset" aria-describedby="error-topics">
+                <legend class="font-label text-label-md font-semibold text-primary mb-2">
+                  What would you like to discuss? <span class="text-secondary" aria-hidden="true">*</span>
+                </legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:border-secondary">
+                    <input type="checkbox" name="topics" value="Enterprise Intelligence" class="mt-0.5 rounded border-light-outline text-secondary focus:ring-secondary">
+                    <span class="font-body text-body-sm text-primary">Enterprise Intelligence</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:border-secondary">
+                    <input type="checkbox" name="topics" value="Enterprise Intelligence Engineering" class="mt-0.5 rounded border-light-outline text-secondary focus:ring-secondary">
+                    <span class="font-body text-body-sm text-primary">Enterprise Intelligence Engineering</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:border-secondary">
+                    <input type="checkbox" name="topics" value="People Transformation" class="mt-0.5 rounded border-light-outline text-secondary focus:ring-secondary">
+                    <span class="font-body text-body-sm text-primary">People Transformation</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:border-secondary">
+                    <input type="checkbox" name="topics" value="AI and Agentic Systems" class="mt-0.5 rounded border-light-outline text-secondary focus:ring-secondary">
+                    <span class="font-body text-body-sm text-primary">AI and Agentic Systems</span>
+                  </label>
+                </div>
+                <p id="error-topics" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+              </fieldset>
+
+              <!-- Challenge / Objective -->
+              <div>
+                <label for="challenge" class="block font-label text-label-md font-semibold text-primary mb-1.5">
+                  Tell us briefly about your challenge or objective <span class="text-secondary" aria-hidden="true">*</span>
+                </label>
+                <p class="font-body text-body-sm text-light-on-surface-muted mb-1.5">
+                  Tell us a little about the challenge you are addressing or the outcome you are exploring. A few sentences are enough.
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-muted mb-2">
+                  Please share a high-level description of your challenge. Avoid including confidential business information, sensitive personal data or proprietary material.
+                </p>
+                <textarea id="challenge" name="challenge" rows="4" required placeholder="Share the domain, operational context or AI readiness question you are exploring..." class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary"></textarea>
+                <p id="error-challenge" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+              </div>
+
+              <!-- Optional Fields -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div>
+                  <label for="country" class="block font-label text-label-md text-primary mb-1.5">Country / region <span class="text-light-on-surface-muted font-normal">(optional)</span></label>
+                  <input id="country" name="country" type="text" autocomplete="country-name" placeholder="e.g. United Kingdom" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                </div>
+
+                <div>
+                  <label for="phone" class="block font-label text-label-md text-primary mb-1.5">Phone number <span class="text-light-on-surface-muted font-normal">(optional)</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary placeholder:text-light-on-surface-muted focus:border-secondary focus:ring-secondary">
+                </div>
+
+                <div>
+                  <label for="preferred-contact" class="block font-label text-label-md text-primary mb-1.5">Preferred way to connect <span class="text-light-on-surface-muted font-normal">(optional)</span></label>
+                  <select id="preferred-contact" name="preferredContact" class="w-full rounded border border-light-outline bg-light-surface px-3.5 py-2.5 font-body text-body-md text-primary focus:border-secondary focus:ring-secondary">
+                    <option value>No preference</option>
+                    <option value="Email">Email</option>
+                    <option value="Video call">Video call</option>
+                    <option value="Phone call">Phone call</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Consent -->
+              <div>
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="consent" name="consent" type="checkbox" required class="mt-1 rounded border-light-outline text-secondary focus:ring-secondary">
+                  <span class="font-body text-body-sm text-light-on-surface-muted">
+                    I agree that Enterprise Intelligence Hub may use the information provided above to review my enquiry and respond regarding an initial exploratory conversation.
+                  </span>
+                </label>
+                <p id="error-consent" class="hidden mt-1 font-body text-body-sm text-tertiary" role="alert"></p>
+              </div>
+
+              <!-- Submit -->
+              <div class="flex flex-col gap-gutter-sm">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Request a Conversation</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <div id="form-status" class="hidden rounded-md border border-light-outline bg-light-surface p-gutter-md font-body text-body-sm text-light-on-surface-secondary" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WHO SHOULD INITIATE THE CONVERSATION? -->
+      <section class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">03 · WHO THIS CONVERSATION IS FOR</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Illustrative situations where leaders reach out.
+            </h2>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">01</span>
+              <p class="font-body text-body-md text-primary">A CEO exploring how to make the organisation AI-ready.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">02</span>
+              <p class="font-body text-body-md text-primary">A business leader trying to unlock knowledge distributed across teams.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">03</span>
+              <p class="font-body text-body-md text-primary">A CIO or CTO evaluating an enterprise AI architecture.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">04</span>
+              <p class="font-body text-body-md text-primary">An engineering leader exploring structured context and agentic engineering.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">05</span>
+              <p class="font-body text-body-md text-primary">A transformation leader developing future engineering capabilities.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CLOSING MESSAGE -->
+      <section class="bg-dark-surface text-dark-on-surface py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-accent-teal uppercase">ENTERPRISE INTELLIGENCE HUB</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              EI First. AI Next.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+              The opportunity is not simply to introduce more AI into the organisation. It is to build the intelligence, capabilities and foundations that allow AI to create meaningful value. Let&#39;s explore what that means for your organisation.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a href="#enquiry-form" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent-teal-dark text-on-secondary font-label text-label-lg hover:bg-accent-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Request a Conversation</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- EI-X02: Standard Global Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-2xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <a href="/" data-route="/" class="font-headline text-headline-sm text-primary hover:text-secondary">Enterprise Intelligence Hub</a>
+          <p class="font-body text-body-sm text-light-on-surface-muted">EI First. AI Next. Enterprise Intelligence is the Foundation. AI is the Catalyst.</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-muted pt-gutter-sm">© Enterprise Intelligence Hub. All rights reserved.</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Navigation</span>
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-surface-secondary">
+            <a href="/understand-ei" data-route="/understand-ei" class="hover:text-secondary py-1">Understand EI</a>
+            <a href="/science-behind-ei" data-route="/science-behind-ei" class="hover:text-secondary py-1">The Science Behind EI</a>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="hover:text-secondary py-1">Engineer EI</a>
+            <a href="/people-transformation" data-route="/people-transformation" class="hover:text-secondary py-1">People Transformation</a>
+            <a href="/insights" data-route="/insights" data-status="planned" class="hover:text-secondary py-1">Insights</a>
+            <a href="/start-a-conversation" data-route="/start-a-conversation" class="hover:text-secondary py-1">Start a Conversation</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Executive Enquiries</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted">Discuss how Enterprise Intelligence applies to your organisation.</p>
+          <a href="#enquiry-form" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary py-1">
+            <span>Request a Conversation</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          if (isHidden) {
+            nav.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('executive-enquiry-form');
+      if (!form) return;
+
+      var fullNameInput = document.getElementById('full-name');
+      var emailInput = document.getElementById('business-email');
+      var orgInput = document.getElementById('organisation');
+      var roleInput = document.getElementById('role');
+      var topicsFieldset = document.getElementById('topics-fieldset');
+      var topicCheckboxes = form.querySelectorAll('input[name="topics"]');
+      var challengeInput = document.getElementById('challenge');
+      var consentInput = document.getElementById('consent');
+      var statusBox = document.getElementById('form-status');
+
+      var controlMap = {
+        'full-name': fullNameInput,
+        'business-email': emailInput,
+        'organisation': orgInput,
+        'role': roleInput,
+        'topics': topicsFieldset,
+        'challenge': challengeInput,
+        'consent': consentInput
+      };
+
+      Object.keys(controlMap).forEach(function (id) {
+        var ctrl = controlMap[id];
+        if (ctrl && !ctrl.getAttribute('aria-describedby')) {
+          ctrl.setAttribute('aria-describedby', 'error-' + id);
+        }
+      });
+
+      function setError(id, msg) {
+        var el = document.getElementById('error-' + id);
+        var ctrl = controlMap[id];
+        if (!el) return;
+        if (msg) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          if (ctrl) {
+            ctrl.setAttribute('aria-describedby', 'error-' + id);
+            ctrl.setAttribute('aria-invalid', 'true');
+          }
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+          if (ctrl) {
+            ctrl.removeAttribute('aria-invalid');
+          }
+        }
+      }
+
+      [fullNameInput, emailInput, orgInput, roleInput, challengeInput].forEach(function (input) {
+        if (!input) return;
+        input.addEventListener('input', function () {
+          if (input.getAttribute('aria-invalid') === 'true') {
+            if (input === emailInput) {
+              var trimmed = input.value.trim();
+              if (trimmed && input.checkValidity()) {
+                setError('business-email', '');
+              }
+            } else if (input.value.trim()) {
+              setError(input.id, '');
+            }
+          }
+        });
+      });
+
+      topicCheckboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          if (topicsFieldset && topicsFieldset.getAttribute('aria-invalid') === 'true') {
+            if (form.querySelectorAll('input[name="topics"]:checked').length > 0) {
+              setError('topics', '');
+            }
+          }
+        });
+      });
+
+      if (consentInput) {
+        consentInput.addEventListener('change', function () {
+          if (consentInput.getAttribute('aria-invalid') === 'true' && consentInput.checked) {
+            setError('consent', '');
+          }
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var firstInvalid = null;
+
+        var fullName = fullNameInput.value.trim();
+        var email = emailInput.value.trim();
+        emailInput.value = email;
+        var org = orgInput.value.trim();
+        var role = roleInput.value.trim();
+        var challenge = challengeInput.value.trim();
+        var consent = consentInput.checked;
+        var checkedTopics = form.querySelectorAll('input[name="topics"]:checked');
+
+        if (!fullName) {
+          setError('full-name', 'Please enter your full name.');
+          firstInvalid = firstInvalid || fullNameInput;
+        } else {
+          setError('full-name', '');
+        }
+
+        if (!email || !emailInput.checkValidity()) {
+          setError('business-email', 'Please enter a valid business email address.');
+          firstInvalid = firstInvalid || emailInput;
+        } else {
+          setError('business-email', '');
+        }
+
+        if (!org) {
+          setError('organisation', 'Please enter your organisation name.');
+          firstInvalid = firstInvalid || orgInput;
+        } else {
+          setError('organisation', '');
+        }
+
+        if (!role) {
+          setError('role', 'Please enter your role.');
+          firstInvalid = firstInvalid || roleInput;
+        } else {
+          setError('role', '');
+        }
+
+        if (!checkedTopics.length) {
+          setError('topics', 'Please select at least one topic you would like to discuss.');
+          firstInvalid = firstInvalid || topicCheckboxes[0];
+        } else {
+          setError('topics', '');
+        }
+
+        if (!challenge) {
+          setError('challenge', 'Please share a brief note on your challenge or objective.');
+          firstInvalid = firstInvalid || challengeInput;
+        } else {
+          setError('challenge', '');
+        }
+
+        if (!consent) {
+          setError('consent', 'Please confirm consent so we can review and respond to your enquiry.');
+          firstInvalid = firstInvalid || consentInput;
+        } else {
+          setError('consent', '');
+        }
+
+        if (firstInvalid) {
+          statusBox.textContent = '';
+          statusBox.classList.add('hidden');
+          firstInvalid.focus();
+          return;
+        }
+
+        statusBox.textContent = 'All required fields passed validation. Backend submission is pending configuration—no enquiry has been transmitted yet.';
+        statusBox.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

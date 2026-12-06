@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://enterpriseintelligencehub.com/sitemap.xml

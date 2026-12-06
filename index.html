@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise Intelligence Hub | EI First. AI Next.</title>
+    <meta
+      name="description"
+      content="EIH helps organisations make the knowledge already embedded in their people, processes and systems structured, accessible and usable by both people and AI."
+    />
+    <link rel="canonical" href="https://enterpriseintelligencehub.com/" />
+    <meta property="og:title" content="Enterprise Intelligence Hub | EI First. AI Next." />
+    <meta
+      property="og:description"
+      content="Enterprise Intelligence is the Foundation. AI is the Catalyst."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://enterpriseintelligencehub.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <!--
+      GitHub Pages serves 404.html for unknown paths and redirects here with
+      the original path in the query string. Restore that path before React Router starts.
+      https://github.com/rafgraph/spa-github-pages
+    -->
+    <script>
+      (function (location) {
+        if (location.search[1] === "/") {
+          var decoded = location.search
+            .slice(1)
+            .split("&")
+            .map(function (part) {
+              return part.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(null, "", location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

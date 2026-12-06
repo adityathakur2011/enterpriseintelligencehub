@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EI-U01 — Understand Enterprise Intelligence | Enterprise Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'charcoal': '#202B38',
+        'off-white': '#F7F8FA',
+        'pure-white': '#FFFFFF',
+        'slate-grey': '#687586',
+        'light-grey': '#E7EBF0',
+        'accent-teal': '#16A6A1',
+        'accent-teal-dark': '#006A66',
+        'accent-teal-tint': '#F2FFFD',
+        'secondary-blue': '#3977B8',
+        'secondary-blue-tint': '#EAF1FF',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#006A66',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#1A61A0',
+        'on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F7F8FA',
+        'light-surface-container': '#E7EBF0',
+        'light-on-surface': '#14243A',
+        'light-on-surface-secondary': '#202B38',
+        'light-on-surface-muted': '#535F70',
+        'light-outline': '#687586',
+        'light-outline-variant': '#E7EBF0',
+        'dark-surface': '#14243A',
+        'dark-surface-elevated': '#202B38',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#BAC8DB',
+        'dark-outline': '#38475F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-reveal': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- EI-X01: Sticky Executive Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark -> Homepage -->
+        <a href="/" data-route="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+          <span class="font-headline text-headline-sm text-primary tracking-tight">Enterprise Intelligence Hub</span>
+        </a>
+
+        <!-- Desktop Navigation (8-Screen MVP) -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-route="/" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+
+          <a href="/understand-ei" data-route="/understand-ei" aria-current="page" class="py-2 font-label text-label-md font-semibold text-primary border-b-2 border-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Understand EI</span>
+          </a>
+
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">The Science Behind EI</span>
+          </a>
+
+          <div class="relative group" data-nav-dropdown>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="inline-flex items-center gap-1 py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-teal">
+              <span data-design-text-token="label-md">Engineer EI</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full w-64 bg-light-surface border border-light-outline-variant rounded-md p-gutter-sm z-50">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="block px-3 py-2 rounded-sm font-body text-body-sm text-light-on-surface hover:bg-light-surface-subtle">Structured Context Engineering</a>
+            </div>
+          </div>
+
+          <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">People Transformation</span>
+          </a>
+
+          <a href="/insights" data-route="/insights" data-status="planned" class="py-2 font-label text-label-md text-light-on-surface-secondary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Insights</span>
+          </a>
+        </nav>
+
+        <!-- Header Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-header -->
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" data-component-id="button-header" data-component-type="button" data-component-variant="compact" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a Conversation</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- EI-X10: Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="/" data-route="/" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Home</a>
+          <a href="/understand-ei" data-route="/understand-ei" aria-current="page" class="px-3 py-2 rounded font-label text-label-lg font-semibold bg-accent-teal-tint text-secondary">Understand EI</a>
+          <a href="/science-behind-ei" data-route="/science-behind-ei" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">The Science Behind EI</a>
+          <details class="group">
+            <summary class="flex items-center justify-between px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle cursor-pointer list-none">
+              <span>Engineer EI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-4 flex flex-col gap-1 py-1">
+              <a href="/engineer-ei" data-route="/engineer-ei" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Enterprise Intelligence Engineering</a>
+              <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="px-3 py-1.5 rounded font-body text-body-sm text-light-on-surface-muted hover:text-secondary">Structured Context Engineering</a>
+            </div>
+          </details>
+          <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">People Transformation</a>
+          <a href="/insights" data-route="/insights" data-status="planned" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle">Insights</a>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Start a Conversation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 1: HERO -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-muted">
+            <a href="/" data-route="/" class="hover:text-secondary">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary">Understand EI</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-surface-subtle border border-light-outline-variant text-light-on-surface-muted font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">UNDERSTAND ENTERPRISE INTELLIGENCE</span>
+                </span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">Your organisation already has intelligence. Make it usable.</h1>
+
+              <div class="flex flex-col gap-gutter-md max-w-prose">
+                <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+                  Organisations accumulate valuable knowledge throughout their operations—in people, experience, processes, systems, documents, business rules and decisions. Yet it is often fragmented, undocumented or dependent on individual memory.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  Enterprise Intelligence makes that organisational knowledge explicit, structured, connected, governed and usable by both people and AI systems. It is not simply a knowledge repository, document store or chatbot.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="/science-behind-ei" data-route="/science-behind-ei" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore the Science Behind EI</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="/engineer-ei" data-route="/engineer-ei" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline bg-light-surface text-primary font-label text-label-lg hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">See How We Engineer It</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Distributed Knowledge Converging into Enterprise Intelligence -->
+            <div class="lg:col-span-6">
+              <figure class="bg-light-surface-subtle border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl">
+                <!-- Desktop SVG -->
+                <svg viewBox="0 0 540 300" class="hidden sm:block w-full h-auto" role="img" aria-labelledby="understand-hero-title">
+                  <title id="understand-hero-title">Architectural diagram showing distributed organisational knowledge converging into Enterprise Intelligence for people and AI systems</title>
+                  <rect width="540" height="300" fill="#FFFFFF" rx="6" stroke="#E7EBF0"></rect>
+
+                  <!-- Left: Distributed Sources -->
+                  <text x="24" y="34" fill="#535F70" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">DISTRIBUTED KNOWLEDGE</text>
+                  <rect x="24" y="48" width="146" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="97" y="69" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">People &amp; Expertise</text>
+                  <rect x="24" y="92" width="146" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="97" y="113" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Processes &amp; Operations</text>
+                  <rect x="24" y="136" width="146" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="97" y="157" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Business Systems</text>
+                  <rect x="24" y="180" width="146" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="97" y="201" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Documents &amp; Artefacts</text>
+                  <rect x="24" y="224" width="146" height="34" rx="4" fill="#F7F8FA" stroke="#E7EBF0"></rect>
+                  <text x="97" y="245" text-anchor="middle" fill="#202B38" font-family="Inter, sans-serif" font-size="11" font-weight="500">Rules &amp; Decisions</text>
+
+                  <!-- Converging Lines -->
+                  <g stroke="#16A6A1" stroke-width="1.5">
+                    <line x1="170" y1="65" x2="246" y2="128"></line>
+                    <line x1="170" y1="109" x2="246" y2="142"></line>
+                    <line x1="170" y1="153" x2="246" y2="153"></line>
+                    <line x1="170" y1="197" x2="246" y2="164"></line>
+                    <line x1="170" y1="241" x2="246" y2="178"></line>
+                  </g>
+                  <polygon points="254,153 242,147 242,159" fill="#16A6A1"></polygon>
+
+                  <!-- Right: Enterprise Intelligence -->
+                  <rect x="258" y="48" width="258" height="210" rx="6" fill="#14243A"></rect>
+                  <text x="387" y="78" text-anchor="middle" fill="#16A6A1" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">VISIBLE · CONNECTED · GOVERNED</text>
+                  <text x="387" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="16" font-weight="700">Enterprise Intelligence</text>
+
+                  <rect x="280" y="128" width="214" height="28" rx="4" fill="#202B38" stroke="#2D3F59"></rect>
+                  <text x="387" y="146" text-anchor="middle" fill="#E7EBF0" font-family="Inter, sans-serif" font-size="10">Explicit domain meaning &amp; rules</text>
+
+                  <rect x="280" y="164" width="214" height="28" rx="4" fill="#202B38" stroke="#2D3F59"></rect>
+                  <text x="387" y="182" text-anchor="middle" fill="#E7EBF0" font-family="Inter, sans-serif" font-size="10">Connected dependencies &amp; provenance</text>
+
+                  <rect x="280" y="204" width="214" height="32" rx="4" fill="#006A66"></rect>
+                  <text x="387" y="224" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9">USABLE BY PEOPLE &amp; AI SYSTEMS</text>
+                </svg>
+
+                <!-- Mobile Flow -->
+                <div class="sm:hidden flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface border border-light-outline-variant rounded p-3">
+                    <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-1">DISTRIBUTED KNOWLEDGE</span>
+                    <p class="font-body text-body-sm text-primary">People, processes, systems, documents, rules and institutional decisions</p>
+                  </div>
+                  <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-secondary text-[18px]">arrow_downward</span></div>
+                  <div class="bg-dark-surface text-dark-on-surface rounded p-3">
+                    <span class="font-mono text-mono-xs text-accent-teal block mb-1">VISIBLE · CONNECTED · GOVERNED</span>
+                    <p class="font-headline text-headline-sm text-dark-on-surface">Enterprise Intelligence</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-muted mt-1">Explicit meaning, rules, dependencies and provenance—usable by people and AI systems</p>
+                  </div>
+                </div>
+
+                <figcaption class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2 text-light-on-surface-muted font-mono text-mono-xs">
+                  <span>FIG 01 · MAKING ORGANISATIONAL INTELLIGENCE USABLE</span>
+                  <span>EI-U01</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHERE ORGANISATIONAL INTELLIGENCE LIVES -->
+      <section class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">01 · WHERE ORGANISATIONAL INTELLIGENCE LIVES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Intelligence is distributed across the organisation—not located in one system.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              No single database, document folder or department holds the full picture of how your business operates. Organisational intelligence is spread across five distinct sources.
+            </p>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:items-baseline">
+              <span class="md:col-span-2 font-mono text-mono-xs text-secondary">01 · PEOPLE</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-primary">People &amp; Expertise</h3>
+              <p class="md:col-span-6 font-body text-body-sm text-light-on-surface-muted">Tacit judgement, domain depth and unwritten operational awareness held by experienced staff.</p>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:items-baseline">
+              <span class="md:col-span-2 font-mono text-mono-xs text-secondary">02 · PROCESSES</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-primary">Processes &amp; Operational Experience</h3>
+              <p class="md:col-span-6 font-body text-body-sm text-light-on-surface-muted">Operational workflows, handoffs, approvals and exception-handling experience.</p>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:items-baseline">
+              <span class="md:col-span-2 font-mono text-mono-xs text-secondary">03 · SYSTEMS</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-primary">Business Systems &amp; Applications</h3>
+              <p class="md:col-span-6 font-body text-body-sm text-light-on-surface-muted">Applications, data schemas, integration contracts and embedded runtime logic.</p>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:items-baseline">
+              <span class="md:col-span-2 font-mono text-mono-xs text-secondary">04 · ARTEFACTS</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-primary">Documents &amp; Engineering Artefacts</h3>
+              <p class="md:col-span-6 font-body text-body-sm text-light-on-surface-muted">Policies, specifications, architecture diagrams, source code and delivery records.</p>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:items-baseline">
+              <span class="md:col-span-2 font-mono text-mono-xs text-secondary">05 · RULES &amp; DECISIONS</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-primary">Rules, Decisions &amp; Institutional History</h3>
+              <p class="md:col-span-6 font-body text-body-sm text-light-on-surface-muted">Business rules, trade-offs, design decisions and institutional experience accumulated over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FROM DATA TO ENTERPRISE INTELLIGENCE -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">02 · FROM DATA TO ENTERPRISE INTELLIGENCE</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Why having data and documents is not the same as having Enterprise Intelligence.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              These four concepts describe different layers of organisational understanding—offered as a practical conceptual distinction rather than a rigid linear hierarchy.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-light-on-surface-muted">01 · DATA</span>
+              <h3 class="font-headline text-headline-sm text-primary">Data</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Records of events, transactions and observations captured by operational systems.</p>
+            </div>
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-light-on-surface-muted">02 · INFORMATION</span>
+              <h3 class="font-headline text-headline-sm text-primary">Information</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Data interpreted in a meaningful context for reporting, analysis or communication.</p>
+            </div>
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">03 · KNOWLEDGE</span>
+              <h3 class="font-headline text-headline-sm text-primary">Knowledge</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Accumulated understanding, relationships, rules and experience across people and artefacts.</p>
+            </div>
+            <div class="bg-dark-surface text-dark-on-surface border-2 border-accent-teal rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-accent-teal">04 · ENGINEERED CAPABILITY</span>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Enterprise Intelligence</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-muted">Organisational knowledge made explicit, connected, governed and operationally usable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: THE MISSING LAYER IN AI ADOPTION -->
+      <section class="bg-light-surface-subtle border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">03 · THE MISSING LAYER IN AI ADOPTION</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              General reasoning meets organisation-specific context.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-secondary text-pretty">
+              External foundation models bring powerful general reasoning capabilities, but they do not automatically possess your proprietary business context, internal rules, operational dependencies and institutional knowledge. Combining both creates a stronger foundation for enterprise AI.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-tertiary uppercase">COMPLEMENTARY ELEMENT 01</span>
+              <h3 class="font-headline text-headline-md text-primary">External Foundation Models</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted">Provide general language, synthesis and reasoning capabilities across broad domains—without knowing how your specific enterprise operates.</p>
+            </div>
+
+            <div class="lg:col-span-2 flex items-center justify-center">
+              <div class="bg-accent-teal-tint border border-secondary rounded-full w-12 h-12 flex items-center justify-center font-headline text-headline-md text-secondary" aria-label="Combined with">+</div>
+            </div>
+
+            <div class="lg:col-span-5 bg-dark-surface text-dark-on-surface border-2 border-accent-teal rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-accent-teal uppercase">COMPLEMENTARY ELEMENT 02</span>
+              <h3 class="font-headline text-headline-md text-dark-on-surface">Enterprise Intelligence</h3>
+              <p class="font-body text-body-md text-dark-on-surface-muted">Supplies organisation-specific structured context: your domain definitions, business rules, dependencies, constraints and governed decisions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: OUTSIDE-IN VERSUS INSIDE-OUT -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">04 · OUTSIDE-IN VERSUS INSIDE-OUT</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Why enterprise context should shape AI adoption.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+            <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-tertiary block mb-1">OUTSIDE-IN · PLATFORM-FIRST</span>
+                <h3 class="font-headline text-headline-md text-primary">Begin with AI platforms and models</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Begins with external AI platforms and models, then attempts to connect organisational context afterwards. Platform-first AI can deliver early value on focused tasks—but scaling across complex operations becomes harder when business knowledge, rules and dependencies remain fragmented.
+              </p>
+            </div>
+
+            <div class="bg-accent-teal-tint border border-secondary rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">INSIDE-OUT · RECOMMENDED</span>
+                <h3 class="font-headline text-headline-md text-primary">Begin with organisational knowledge</h3>
+              </div>
+              <p class="font-body text-body-md text-primary text-pretty">
+                Begins with organisational knowledge—making it explicit and structured, transforming people capabilities and establishing appropriate platforms and architecture. External AI models remain essential, reasoning over and operationalising governed enterprise context.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: THREE FOUNDATIONS OF ENTERPRISE INTELLIGENCE -->
+      <section class="bg-dark-surface text-dark-on-surface py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-accent-teal uppercase">05 · THREE INTEGRATED FOUNDATIONS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+              Knowledge, People and Platforms—with AI as the catalyst.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-muted text-pretty">
+              AI is the catalyst that uses and amplifies these capabilities—it is not a fourth foundation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+            <div class="bg-light-surface text-primary border-2 border-accent-teal rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-secondary">FOUNDATION 01 · KNOWLEDGE</span>
+              <h3 class="font-headline text-headline-sm text-primary">Knowledge Transformation</h3>
+              <p class="font-body text-body-sm text-light-on-surface-secondary">Discover, extract, structure, model and govern organisational knowledge. This creates Enterprise Intelligence.</p>
+            </div>
+            <div class="bg-dark-surface-elevated border border-dark-outline rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-accent-teal">FOUNDATION 02 · PEOPLE</span>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">People Transformation</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-muted">Develop systems thinking, modelling, knowledge elicitation and engineering capabilities across your teams.</p>
+            </div>
+            <div class="bg-dark-surface-elevated border border-dark-outline rounded-md p-gutter-lg flex flex-col gap-2">
+              <span class="font-mono text-mono-xs text-accent-teal">FOUNDATION 03 · PLATFORMS</span>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Platform Transformation</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-muted">Provide the architecture, infrastructure, integrations and technology needed to operationalise and sustain Enterprise Intelligence and AI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: WHAT CHANGES FOR THE ORGANISATION -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">06 · BUSINESS IMPLICATIONS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              What changes for the organisation.
+            </h2>
+          </div>
+
+          <div class="bg-light-surface-subtle border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">01</span>
+              <p class="font-body text-body-md text-primary">Organisational knowledge becomes less dependent on individual memory.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">02</span>
+              <p class="font-body text-body-md text-primary">Business context becomes reusable across teams and workflows.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">03</span>
+              <p class="font-body text-body-md text-primary">Decisions can be supported with more explicit and traceable context.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">04</span>
+              <p class="font-body text-body-md text-primary">Automation can account for relevant rules and dependencies.</p>
+            </div>
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="font-mono text-mono-sm text-secondary font-semibold">05</span>
+              <p class="font-body text-body-md text-primary">AI adoption can build on a stronger enterprise knowledge foundation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONTINUE THE JOURNEY -->
+      <section class="bg-light-surface-subtle py-section-sm lg:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-secondary uppercase">07 · CONTINUE THE JOURNEY</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Explore the science, the engineering discipline and your starting point.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <a href="/science-behind-ei" data-route="/science-behind-ei" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">WHY IT IS NECESSARY</span>
+                <h3 class="font-headline text-headline-sm text-primary">The Science Behind EI</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted mt-1">Six cognitive, complexity and context challenges behind enterprise AI.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-secondary">Read the argument <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="/engineer-ei" data-route="/engineer-ei" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">HOW EIH MAKES IT HAPPEN</span>
+                <h3 class="font-headline text-headline-sm text-primary">Enterprise Intelligence Engineering</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted mt-1">Our engineering discipline, architecture, lifecycle and deliverables.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-secondary">Explore the discipline <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="/structured-context-engineering" data-route="/structured-context-engineering" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+              <div>
+                <span class="font-mono text-mono-xs text-secondary block mb-1">THE CORE METHODOLOGY</span>
+                <h3 class="font-headline text-headline-sm text-primary">Structured Context Engineering</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted mt-1">How context is modelled, governed and operationalised.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-secondary">Explore SCE <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+              <div>
+                <span class="font-mono text-mono-xs text-light-on-surface-muted block mb-1">HUMAN CAPABILITY · PLANNED</span>
+                <h3 class="font-headline text-headline-sm text-primary">People Transformation</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted mt-1">Systems thinking, modelling and knowledge elicitation skills.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-secondary">Explore People Transformation <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="md:col-span-2 bg-primary text-on-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:bg-charcoal transition-colors duration-state-change">
+              <div>
+                <span class="font-mono text-mono-xs text-accent-teal block mb-1">EXECUTIVE ENQUIRY · PLANNED</span>
+                <h3 class="font-headline text-headline-md text-on-primary">Start a Conversation</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-muted mt-1">Discuss how Enterprise Intelligence applies to your organisation and define a practical starting point.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-lg text-accent-teal">Start a Conversation <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- EI-X02: Standard Global Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-2xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <a href="/" data-route="/" class="font-headline text-headline-sm text-primary hover:text-secondary">Enterprise Intelligence Hub</a>
+          <p class="font-body text-body-sm text-light-on-surface-muted">EI First. AI Next. Enterprise Intelligence is the Foundation. AI is the Catalyst.</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-muted pt-gutter-sm">© Enterprise Intelligence Hub. All rights reserved.</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Navigation</span>
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-surface-secondary">
+            <a href="/understand-ei" data-route="/understand-ei" class="hover:text-secondary py-1">Understand EI</a>
+            <a href="/science-behind-ei" data-route="/science-behind-ei" class="hover:text-secondary py-1">The Science Behind EI</a>
+            <a href="/engineer-ei" data-route="/engineer-ei" class="hover:text-secondary py-1">Engineer EI</a>
+            <a href="/people-transformation" data-route="/people-transformation" data-status="planned" class="hover:text-secondary py-1">People Transformation</a>
+            <a href="/insights" data-route="/insights" data-status="planned" class="hover:text-secondary py-1">Insights</a>
+            <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="hover:text-secondary py-1">Start a Conversation</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Executive Enquiries</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted">Discuss how Enterprise Intelligence applies to your organisation.</p>
+          <a href="/start-a-conversation" data-route="/start-a-conversation" data-status="planned" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary py-1">
+            <span>Start a Conversation</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          if (isHidden) {
+            nav.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
